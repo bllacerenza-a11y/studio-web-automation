@@ -1,22 +1,25 @@
-# Portfólio — web, automação & SaaS
+# Studio Web Automation
 
-Projeto estático conceitual em HTML/CSS/JS.
+Presença digital do Studio Web Automation, com foco em desenvolvimento web, automação de processos e soluções SaaS.
 
-## Rodar
-Abra `index.html` diretamente ou sirva a pasta com qualquer servidor local.
+## Acesse o portfólio
 
-## Antes de publicar
-- Substitua a identidade provisória “EM ABERTO”.
-- Conecte o formulário a um webhook/n8n real.
-- Troque os estudos conceituais por cases reais quando existirem.
-- Ajuste metadados, domínio e canais de contato.
-- Se quiser carregar fontes localmente, baixe versões licenciadas e altere o `@font-face`.
+[Visite o site do Studio Web Automation](https://bllacerenza-a11y.github.io/studio-web-automation/)
 
-## Stack
+## Serviços
+
+- Desenvolvimento web e experiências digitais responsivas
+- Automação de processos e integrações
+- Criação e evolução de produtos SaaS
+
+## Tecnologias
+
 - HTML semântico
 - CSS responsivo
-- JavaScript vanilla
-- GSAP 3.13 + ScrollTrigger via jsDelivr
-- Google Fonts: Syne + DM Sans
+- JavaScript
+- GSAP e ScrollTrigger
+- Google Fonts: Syne e DM Sans
 
-Não há depoimentos, clientes, métricas ou resultados inventados. Os três “cases” são explicitamente apresentados como demonstrações conceituais.
+## Visualização local
+
+Abra `index.html` no navegador ou sirva a pasta com um servidor local.
