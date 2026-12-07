@@ -43,7 +43,7 @@
       const brief = form.elements.brief.value.trim();
       const message = `Olá! Meu nome é ${name}. Meu contato é ${contact}. Quero conversar sobre: ${brief}`;
       navigator.clipboard?.writeText(message).catch(() => {});
-      status.textContent = "Brief preparado e copiado quando permitido pelo navegador. Conecte o formulário ao seu webhook/n8n para envio real.";
+      status.textContent = "Mensagem preparada e copiada quando permitido pelo navegador. O envio não é automático.";
     });
   }
 
