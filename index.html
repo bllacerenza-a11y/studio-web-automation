@@ -20,11 +20,11 @@
   <meta property="og:image:alt" content="Escultura metálica entrelaçada sobre fundo vinho">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=filtros-1">
+  <link rel="stylesheet" href="./styles.css?v=operacao-1">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Studio Web Automation","url":"https://bllacerenza-a11y.github.io/studio-web-automation/","description":"Estúdio de desenvolvimento web, automação de processos e produtos digitais."}
   </script>
-  <script src="./script.js?v=orcamentos-1" defer></script>
+  <script src="./script.js?v=operacao-1" defer></script>
 </head>
 <body id="topo">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -47,10 +47,80 @@
         <h1 id="hero-title"><span>Design que marca.</span><span><em>Sistemas que movem.</em></span></h1>
         <div class="hero-actions">
           <p>Sites de alto impacto, aplicações sob medida e automações que conectam a sua operação.</p>
-          <a class="pill pill-light" href="#projetos">Explorar portfólio <span aria-hidden="true">↓</span></a>
+          <a class="pill pill-light" href="#laboratorio">Testar a jornada <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="hero-footer"><span>Direção criativa & engenharia digital</span><a href="#laboratorio">Veja em ação <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-footer"><span>Direção criativa & engenharia digital</span><a href="#projetos">Ver os seis projetos <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="lab section-wrap" id="laboratorio" aria-labelledby="lab-title">
+      <span id="conceitos" class="anchor-alias" aria-hidden="true"></span>
+      <div class="section-intro">
+        <div><p class="eyebrow">Demonstração interativa</p><h2 id="lab-title">Do clique<br><em>à operação.</em></h2></div>
+        <p>Simule um orçamento na AURA. O pedido aciona o fluxo no Relay e vira uma oportunidade no painel do Atlas.</p>
+      </div>
+      <div class="lab-layout">
+        <div class="lab-console">
+          <div class="scene-picker" role="group" aria-label="Etapas de Do clique à operação">
+            <button type="button" data-pick="0" aria-controls="scene-web" aria-pressed="true">01 <span>Vitrine</span></button>
+            <button type="button" data-pick="1" aria-controls="scene-flow" aria-pressed="false">02 <span>Automação</span></button>
+            <button type="button" data-pick="2" aria-controls="scene-app" aria-pressed="false">03 <span>Painel</span></button>
+          </div>
+          <div class="scenes">
+            <section class="scene scene-web" id="scene-web" aria-labelledby="web-title" tabindex="-1">
+              <div class="scene-bar"><span>01 / Vitrine digital</span><span>Estudo AURA</span></div>
+              <div class="aura">
+                <div class="aura-art" aria-hidden="true"></div>
+                <div class="aura-copy">
+                  <p class="eyebrow">Aura / Design de interiores</p>
+                  <h3 id="web-title">Espaços que<br><em>ficam na memória.</em></h3>
+                  <p>Interiores desenhados para o seu jeito de viver.</p>
+                  <button type="button" class="scene-action web-action" data-lead>Simular pedido de orçamento <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+              <div class="scene-footer"><p class="scene-status" role="status" data-lead-status>Veja como uma visita vira oportunidade.</p><a class="scene-link" href="./experiencias/aura.html">Abrir AURA <span aria-hidden="true">↗</span></a></div>
+            </section>
+            <section class="scene scene-flow" id="scene-flow" aria-labelledby="flow-title" tabindex="-1">
+              <div class="scene-bar"><span>02 / Fluxo automatizado</span><span>Fluxo Relay</span></div>
+              <div class="flow">
+                <h3 id="flow-title">Do pedido ao CRM.</h3>
+                <p>Execute um fluxo de exemplo para acompanhar cada etapa.</p>
+                <ol class="flow-steps">
+                  <li><span class="flow-icon" aria-hidden="true">↳</span><span><strong>Receber pedido</strong><small>Formulário da vitrine</small></span><span class="flow-state">Aguardando</span></li>
+                  <li><span class="flow-icon" aria-hidden="true">◇</span><span><strong>Organizar informações</strong><small>Nome e interesse do contato</small></span><span class="flow-state">Aguardando</span></li>
+                  <li><span class="flow-icon" aria-hidden="true">↗</span><span><strong>Registrar oportunidade</strong><small>CRM e painel da equipe</small></span><span class="flow-state">Aguardando</span></li>
+                </ol>
+                <div class="scene-controls"><button type="button" class="scene-action" data-run>Executar fluxo <span aria-hidden="true">→</span></button><button type="button" class="scene-action scene-next" data-view-opportunity hidden>Ver oportunidade <span aria-hidden="true">→</span></button></div>
+              </div>
+              <div class="scene-footer"><p class="scene-status" role="status" data-flow-status>Pronto para começar.</p><a class="scene-link" href="./experiencias/relay.html">Abrir Relay <span aria-hidden="true">↗</span></a></div>
+            </section>
+            <section class="scene scene-app" id="scene-app" aria-labelledby="app-title" tabindex="-1">
+              <div class="scene-bar"><span>03 / Painel de oportunidades</span><span>Painel Atlas</span></div>
+              <div class="app">
+                <h3 id="app-title">Caixa de entrada.</h3>
+                <p>Veja o pedido registrado e encontre o próximo atendimento.</p>
+                <div class="app-filters" role="group" aria-label="Filtrar oportunidades">
+                  <button type="button" data-filter="todos" aria-pressed="true" aria-controls="app-items">Todos</button>
+                  <button type="button" data-filter="novo" aria-pressed="false" aria-controls="app-items">Novos</button>
+                  <button type="button" data-filter="andamento" aria-pressed="false" aria-controls="app-items">Em atendimento</button>
+                </div>
+                <ul id="app-items" class="app-list">
+                  <li data-phase="novo"><span><strong>Apartamento Jardins</strong><small>Projeto residencial</small></span><b>Novo</b></li>
+                  <li data-phase="andamento"><span><strong>Casa Higienópolis</strong><small>Reforma de interiores</small></span><b>Em atendimento</b></li>
+                  <li data-phase="andamento"><span><strong>Loft Pinheiros</strong><small>Consultoria de design</small></span><b>Em atendimento</b></li>
+                  <li data-phase="novo" data-incoming hidden><span><strong>Residência AURA</strong><small>Oportunidade do laboratório</small></span><b>Novo</b></li>
+                </ul>
+              </div>
+              <div class="scene-footer"><p class="scene-status" role="status" data-app-status>3 oportunidades de exemplo.</p><a class="scene-link" href="./experiencias/atlas.html">Abrir Atlas <span aria-hidden="true">↗</span></a></div>
+            </section>
+          </div>
+        </div>
+        <div class="lab-chapters">
+          <article class="chapter" data-chapter="0"><span class="eyebrow">01 / Sites & experiências</span><h3>Da visita ao<br><em>primeiro clique.</em></h3><p>Na AURA, o cliente pede um orçamento na própria vitrine. Simule esse primeiro clique.</p></article>
+          <article class="chapter" data-chapter="1"><span class="eyebrow">02 / Automações & APIs</span><h3>Do clique ao<br><em>fluxo certo.</em></h3><p>O Relay recebe o pedido, organiza os dados e encaminha o contato para a equipe comercial.</p></article>
+          <article class="chapter" data-chapter="2"><span class="eyebrow">03 / Aplicações & SaaS</span><h3>Do fluxo à<br><em>visão completa.</em></h3><p>No Atlas, o pedido vira uma oportunidade que a equipe consegue localizar e atender.</p></article>
+        </div>
+      </div>
     </section>
 
     <section class="projects section-wrap" id="projetos" aria-labelledby="work-title">
@@ -71,116 +141,46 @@
       <div class="project-grid" id="portfolio-grid">
         <article class="project-card" data-solution="sites">
           <a href="./experiencias/aura.html" data-work="0">
-            <img src="./assets/work-web.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Site de interiores · AURA</p><h3>Vitrine que gera pedidos.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <img src="./assets/work-web-action.webp" width="864" height="486" alt="" loading="lazy">
+            <div class="project-card-copy"><p class="eyebrow">Site de interiores · AURA</p><h3>Vitrine que gera pedidos.</h3><span class="project-test">Montar briefing</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="0">Ver entregáveis</button>
         </article>
         <article class="project-card" data-solution="automacoes">
           <a href="./experiencias/relay.html" data-work="1">
-            <img src="./assets/work-flow.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Automação · Relay</p><h3>Do pedido ao CRM.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <img src="./assets/work-flow-action.webp" width="864" height="486" alt="" loading="lazy">
+            <div class="project-card-copy"><p class="eyebrow">Automação · Relay</p><h3>Do pedido ao CRM.</h3><span class="project-test">Testar fluxo com falha</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="1">Ver entregáveis</button>
         </article>
         <article class="project-card" data-solution="aplicacoes">
           <a href="./experiencias/atlas.html" data-work="2">
-            <img src="./assets/work-app.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Aplicação web · Atlas</p><h3>Uma operação à vista.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <img src="./assets/work-app-action.webp" width="864" height="486" alt="" loading="lazy">
+            <div class="project-card-copy"><p class="eyebrow">Aplicação web · Atlas</p><h3>Uma operação à vista.</h3><span class="project-test">Testar painel</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="2">Ver entregáveis</button>
         </article>
         <article class="project-card" data-solution="lojas">
           <a href="./experiencias/loja.html" data-work="3">
-            <img src="./assets/work-loja.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">E-commerce · Objeto</p><h3>Da vitrine ao carrinho.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <img src="./assets/work-loja-action.webp" width="864" height="486" alt="" loading="lazy">
+            <div class="project-card-copy"><p class="eyebrow">E-commerce · Objeto</p><h3>Da vitrine ao carrinho.</h3><span class="project-test">Testar carrinho</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="3">Ver entregáveis</button>
         </article>
         <article class="project-card" data-solution="sites">
           <a href="./experiencias/restaurante.html" data-work="4">
-            <img src="./assets/work-restaurante.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Gastronomia · Brasa &amp; Sal</p><h3>Uma mesa à sua escolha.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <img src="./assets/work-restaurante-action.webp" width="864" height="486" alt="" loading="lazy">
+            <div class="project-card-copy"><p class="eyebrow">Gastronomia · Brasa &amp; Sal</p><h3>Uma mesa à sua escolha.</h3><span class="project-test">Simular reserva</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="4">Ver entregáveis</button>
         </article>
         <article class="project-card" data-solution="sites">
           <a href="./experiencias/imobiliaria.html" data-work="5">
-            <img src="./assets/work-imobiliaria.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Imóveis · Linha Casa</p><h3>O imóvel certo, em poucos cliques.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <img src="./assets/work-imobiliaria-action.webp" width="864" height="486" alt="" loading="lazy">
+            <div class="project-card-copy"><p class="eyebrow">Imóveis · Linha Casa</p><h3>O imóvel certo, em poucos cliques.</h3><span class="project-test">Filtrar imóveis</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="5">Ver entregáveis</button>
         </article>
-      </div>
-    </section>
-
-    <section class="lab section-wrap" id="laboratorio" aria-labelledby="lab-title">
-      <span id="conceitos" class="anchor-alias" aria-hidden="true"></span>
-      <div class="section-intro">
-        <div><p class="eyebrow">Laboratório do estúdio</p><h2 id="lab-title">A experiência é<br><em>só o começo.</em></h2></div>
-        <p>Explore um estudo interativo. Da primeira visita ao painel da equipe, acompanhe o que acontece quando design, automação e produto trabalham juntos.</p>
-      </div>
-      <div class="lab-layout">
-        <div class="lab-console">
-          <div class="scene-picker" role="group" aria-label="Etapas do estudo">
-            <button type="button" data-pick="0" aria-controls="scene-web" aria-pressed="true">01 <span>Web</span></button>
-            <button type="button" data-pick="1" aria-controls="scene-flow" aria-pressed="false">02 <span>Automação</span></button>
-            <button type="button" data-pick="2" aria-controls="scene-app" aria-pressed="false">03 <span>Produto</span></button>
-          </div>
-          <div class="scenes">
-            <section class="scene scene-web" id="scene-web" aria-labelledby="web-title">
-              <div class="scene-bar"><span>01 / Vitrine digital</span><span>Estudo AURA</span></div>
-              <div class="aura">
-                <div class="aura-art" aria-hidden="true"></div>
-                <div class="aura-copy">
-                  <p class="eyebrow">Aura / Design de interiores</p>
-                  <h3 id="web-title">Espaços que<br><em>ficam na memória.</em></h3>
-                  <p>Interiores desenhados para o seu jeito de viver.</p>
-                  <button type="button" class="scene-action web-action" data-lead>Simular pedido de orçamento <span aria-hidden="true">↗</span></button>
-                </div>
-              </div>
-              <p class="scene-status" role="status" data-lead-status>Veja como uma visita vira oportunidade.</p>
-            </section>
-            <section class="scene scene-flow" id="scene-flow" aria-labelledby="flow-title">
-              <div class="scene-bar"><span>02 / Fluxo automatizado</span><span>Integração n8n</span></div>
-              <div class="flow">
-                <h3 id="flow-title">Do pedido ao CRM.</h3>
-                <p>Execute um fluxo de exemplo para acompanhar cada etapa.</p>
-                <ol class="flow-steps">
-                  <li><span class="flow-icon" aria-hidden="true">↳</span><span><strong>Receber pedido</strong><small>Formulário da vitrine</small></span><span class="flow-state">Aguardando</span></li>
-                  <li><span class="flow-icon" aria-hidden="true">◇</span><span><strong>Organizar informações</strong><small>Nome e interesse do contato</small></span><span class="flow-state">Aguardando</span></li>
-                  <li><span class="flow-icon" aria-hidden="true">↗</span><span><strong>Registrar oportunidade</strong><small>CRM e painel da equipe</small></span><span class="flow-state">Aguardando</span></li>
-                </ol>
-                <button type="button" class="scene-action" data-run>Executar fluxo <span aria-hidden="true">→</span></button>
-              </div>
-              <p class="scene-status" role="status" data-flow-status>Pronto para começar.</p>
-            </section>
-            <section class="scene scene-app" id="scene-app" aria-labelledby="app-title">
-              <div class="scene-bar"><span>03 / Painel de oportunidades</span><span>Operação AURA</span></div>
-              <div class="app">
-                <h3 id="app-title">Caixa de entrada.</h3>
-                <p>Filtre os contatos e encontre o próximo atendimento.</p>
-                <div class="app-filters" role="group" aria-label="Filtrar oportunidades">
-                  <button type="button" data-filter="todos" aria-pressed="true" aria-controls="app-items">Todos</button>
-                  <button type="button" data-filter="novo" aria-pressed="false" aria-controls="app-items">Novos</button>
-                  <button type="button" data-filter="andamento" aria-pressed="false" aria-controls="app-items">Em atendimento</button>
-                </div>
-                <ul id="app-items" class="app-list">
-                  <li data-phase="novo"><span><strong>Apartamento Jardins</strong><small>Projeto residencial</small></span><b>Novo</b></li>
-                  <li data-phase="andamento"><span><strong>Casa Higienópolis</strong><small>Reforma de interiores</small></span><b>Em atendimento</b></li>
-                  <li data-phase="andamento"><span><strong>Loft Pinheiros</strong><small>Consultoria de design</small></span><b>Em atendimento</b></li>
-                  <li data-phase="novo" data-incoming hidden><span><strong>Residência AURA</strong><small>Oportunidade do laboratório</small></span><b>Novo</b></li>
-                </ul>
-              </div>
-              <p class="scene-status" role="status" data-app-status>3 oportunidades de exemplo.</p>
-            </section>
-          </div>
-        </div>
-        <div class="lab-chapters">
-          <article class="chapter" data-chapter="0"><span class="eyebrow">01 / Sites & experiências</span><h3>Da visita ao<br><em>primeiro clique.</em></h3><p>Uma vitrine com identidade própria apresenta a oferta e convida o visitante a pedir um orçamento. Faça esse primeiro movimento no estudo AURA.</p></article>
-          <article class="chapter" data-chapter="1"><span class="eyebrow">02 / Automações & APIs</span><h3>Do clique ao<br><em>fluxo certo.</em></h3><p>O pedido aciona uma sequência que organiza o contato e cria uma oportunidade. Execute a sequência e veja cada etapa mudar de estado.</p></article>
-          <article class="chapter" data-chapter="2"><span class="eyebrow">03 / Aplicações & SaaS</span><h3>Do fluxo à<br><em>visão completa.</em></h3><p>O painel transforma eventos em uma fila de atendimento. Use os filtros e encontre a oportunidade que você acabou de criar.</p></article>
-        </div>
       </div>
     </section>
 
@@ -230,7 +230,7 @@
   </main>
   <dialog class="work-dialog" aria-labelledby="work-detail-title">
     <form method="dialog"><button class="close-work" type="submit" aria-label="Fechar detalhes" autofocus>×</button></form>
-    <img class="work-detail-image" src="./assets/work-web.webp" width="720" height="338" alt="" loading="lazy">
+    <img class="work-detail-image" src="./assets/work-web-action.webp" width="864" height="486" alt="" loading="lazy">
     <div class="work-detail">
       <p class="eyebrow" data-work-category></p>
       <h2 id="work-detail-title"></h2>

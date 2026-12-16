@@ -1,5 +1,6 @@
 const hero = document.querySelector(".hero");
 const lab = document.querySelector(".lab");
+const labConsole = lab.querySelector(".lab-console");
 const chapters = [...lab.querySelectorAll("[data-chapter]")];
 const pickers = [...lab.querySelectorAll("[data-pick]")];
 const scenes = pickers.map(button => document.getElementById(button.getAttribute("aria-controls")));
@@ -8,6 +9,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const lead = lab.querySelector("[data-lead]");
 const leadStatus = lab.querySelector("[data-lead-status]");
 const flow = lab.querySelector("[data-run]");
+const viewOpportunity = lab.querySelector("[data-view-opportunity]");
 const flowStatus = lab.querySelector("[data-flow-status]");
 const flowSteps = [...lab.querySelectorAll(".flow-steps li")];
 const filters = [...lab.querySelectorAll("[data-filter]")];
@@ -17,6 +19,8 @@ const appStatus = lab.querySelector("[data-app-status]");
 
 let active = 0;
 let scheduled = false;
+let scrollChapter = -1;
+let journeyVersion = 0;
 let leadCreated = false;
 let leadRegistered = false;
 let filter = "todos";
@@ -26,6 +30,7 @@ function setScene(index) {
   scenes.forEach((scene, position) => {
     scene.hidden = position !== index;
     pickers[position].setAttribute("aria-pressed", String(position === index));
+    chapters[position].toggleAttribute("data-current", position === index);
   });
 }
 
@@ -34,6 +39,7 @@ function scrollScenesEnabled() {
 }
 
 function selectScene(index) {
+  journeyVersion += 1;
   setScene(index);
   if (scrollScenesEnabled()) {
     chapters[index].scrollIntoView({ block: "center", behavior: "instant" });
@@ -49,11 +55,19 @@ function updateScroll() {
     hero.style.removeProperty("--hero-offset");
   }
 
-  if (!scrollScenesEnabled()) return;
+  if (!scrollScenesEnabled()) {
+    scrollChapter = -1;
+    return;
+  }
   const center = innerHeight * .5;
   const chapter = chapters.find(item => item.getBoundingClientRect().bottom > center);
   const next = chapter ? Number(chapter.dataset.chapter) : chapters.length - 1;
-  if (next !== active && !scenes[active].contains(document.activeElement)) setScene(next);
+  if (next === scrollChapter) return;
+  scrollChapter = next;
+  if (next === active) return;
+  journeyVersion += 1;
+  const focus = document.activeElement;
+  if (focus === scenes[active] || !scenes[active].contains(focus)) setScene(next);
 }
 
 function queueScroll() {
@@ -90,14 +104,44 @@ function renderRecords() {
   appStatus.textContent = visible === 1 ? "1 oportunidade de exemplo." : visible + " oportunidades de exemplo.";
 }
 
-lead.addEventListener("click", () => {
+function focusScene(index) {
+  setScene(index);
+  if (!desktop.matches && labConsole.getBoundingClientRect().top < 0) {
+    labConsole.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  scenes[index].focus({ preventScroll: true });
+}
+
+function showOpportunity() {
+  filter = "todos";
+  renderRecords();
+  focusScene(2);
+}
+
+function pause(duration) {
+  return new Promise(resolve => setTimeout(resolve, duration));
+}
+
+lead.addEventListener("click", async () => {
+  const journey = ++journeyVersion;
   leadCreated = true;
-  lead.firstChild.textContent = "Pedido de exemplo criado ";
-  leadStatus.textContent = "Pedido de exemplo criado. Siga para Automação para processá-lo.";
+  leadRegistered = false;
+  lead.firstChild.textContent = "Simular novamente ";
+  leadStatus.textContent = "Pedido de exemplo criado. Acompanhe o fluxo no Relay.";
+  flowStatus.textContent = "Pedido recebido da AURA. Pronto para processar.";
+  viewOpportunity.hidden = true;
+  renderRecords();
+  focusScene(1);
+  if (!desktop.matches) return;
+  await runFlow();
+  if (!reduced.matches) await pause(500);
+  if (journey === journeyVersion && active === 1) showOpportunity();
 });
 
-flow.addEventListener("click", async () => {
+async function runFlow() {
   flow.disabled = true;
+  lead.disabled = true;
+  viewOpportunity.hidden = true;
   flowStatus.textContent = "Executando fluxo de exemplo…";
   flowSteps.forEach(step => {
     step.removeAttribute("data-done");
@@ -105,9 +149,15 @@ flow.addEventListener("click", async () => {
   });
 
   for (const step of flowSteps) {
-    if (!reduced.matches) await new Promise(resolve => setTimeout(resolve, 240));
+    const state = step.querySelector(".flow-state");
+    if (!reduced.matches) {
+      step.setAttribute("data-running", "");
+      state.textContent = "Em execução";
+      await pause(320);
+      step.removeAttribute("data-running");
+    }
     step.dataset.done = "true";
-    step.querySelector(".flow-state").textContent = "Concluído";
+    state.textContent = "Concluído";
   }
 
   leadRegistered ||= leadCreated;
@@ -115,8 +165,19 @@ flow.addEventListener("click", async () => {
   flowStatus.textContent = leadRegistered
     ? "Oportunidade do laboratório registrada no painel."
     : "Fluxo concluído com os dados de exemplo.";
+  viewOpportunity.hidden = !leadRegistered;
   flow.firstChild.textContent = "Executar novamente ";
   flow.disabled = false;
+  lead.disabled = false;
+}
+
+flow.addEventListener("click", () => {
+  journeyVersion += 1;
+  runFlow();
+});
+viewOpportunity.addEventListener("click", () => {
+  journeyVersion += 1;
+  showOpportunity();
 });
 
 filters.forEach(button => button.addEventListener("click", () => {
