@@ -184,7 +184,7 @@ h1 em,h2 em,h3 em{font-family:Georgia,serif;font-weight:400}
 .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.7vw,28px)}
 .project-card a{display:block;height:100%;overflow:hidden;border:1px solid var(--rule);background:#fff8ef;transition:border-color .22s}
 .project-card a:hover{border-color:#9c6d77}
-.project-card img{width:100%;height:auto;aspect-ratio:1.74;object-fit:cover;background:#331724}
+.project-card img{width:100%;height:auto;aspect-ratio:1.74;object-fit:cover;object-position:left center;background:#331724}
 .project-card-copy{position:relative;padding:clamp(14px,1.9vw,28px);padding-right:clamp(57px,5vw,76px)}
 .project-card-copy .eyebrow,.work-detail .eyebrow{color:#752d43}
 .project-card h3{margin-top:8px;font-family:var(--serif);font-size:clamp(1.32rem,2.1vw,2.5rem);letter-spacing:-.045em;line-height:1.17}
