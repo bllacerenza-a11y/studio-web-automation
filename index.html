@@ -20,11 +20,11 @@
   <meta property="og:image:alt" content="Escultura metálica entrelaçada sobre fundo vinho">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=experiencias-1">
+  <link rel="stylesheet" href="./styles.css?v=filtros-1">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Studio Web Automation","url":"https://bllacerenza-a11y.github.io/studio-web-automation/","description":"Estúdio de desenvolvimento web, automação de processos e produtos digitais."}
   </script>
-  <script src="./script.js?v=nichos-1" defer></script>
+  <script src="./script.js?v=filtros-1" defer></script>
 </head>
 <body id="topo">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -56,48 +56,58 @@
     <section class="projects section-wrap" id="projetos" aria-labelledby="work-title">
       <div class="section-intro">
         <div><p class="eyebrow">Portfólio do estúdio</p><h2 id="work-title">Soluções <em>em ação.</em></h2></div>
-        <p>Experimente sites, automações e aplicações na prática. Navegue, execute um fluxo, monte um carrinho, reserve uma mesa ou encontre um imóvel.</p>
+        <p>Escolha uma solução e abra a experiência para testar na prática.</p>
       </div>
-      <div class="project-grid">
-        <article class="project-card">
+      <div class="portfolio-toolbar" data-portfolio-toolbar hidden>
+        <div class="portfolio-filters" role="group" aria-label="Filtrar por tipo de solução">
+          <button type="button" data-portfolio-filter="todos" aria-controls="portfolio-grid" aria-pressed="true">Todos</button>
+          <button type="button" data-portfolio-filter="sites" aria-controls="portfolio-grid" aria-pressed="false">Sites</button>
+          <button type="button" data-portfolio-filter="lojas" aria-controls="portfolio-grid" aria-pressed="false">Lojas virtuais</button>
+          <button type="button" data-portfolio-filter="automacoes" aria-controls="portfolio-grid" aria-pressed="false">Automações</button>
+          <button type="button" data-portfolio-filter="aplicacoes" aria-controls="portfolio-grid" aria-pressed="false">Aplicações web</button>
+        </div>
+        <p class="portfolio-count" role="status" data-portfolio-count>6 experiências</p>
+      </div>
+      <div class="project-grid" id="portfolio-grid">
+        <article class="project-card" data-solution="sites">
           <a href="./experiencias/aura.html" data-work="0">
             <img src="./assets/work-web.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Sites & experiências</p><h3>Vitrine que gera pedidos.</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-card-copy"><p class="eyebrow">Site de interiores · AURA</p><h3>Vitrine que gera pedidos.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="0">Ver entregáveis</button>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-solution="automacoes">
           <a href="./experiencias/relay.html" data-work="1">
             <img src="./assets/work-flow.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Automações & integrações</p><h3>Do pedido ao CRM.</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-card-copy"><p class="eyebrow">Automação · Relay</p><h3>Do pedido ao CRM.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="1">Ver entregáveis</button>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-solution="aplicacoes">
           <a href="./experiencias/atlas.html" data-work="2">
             <img src="./assets/work-app.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Aplicações & SaaS</p><h3>Uma operação à vista.</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-card-copy"><p class="eyebrow">Aplicação web · Atlas</p><h3>Uma operação à vista.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="2">Ver entregáveis</button>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-solution="lojas">
           <a href="./experiencias/loja.html" data-work="3">
             <img src="./assets/work-loja.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">E-commerce · Objeto</p><h3>Da vitrine ao carrinho.</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-card-copy"><p class="eyebrow">E-commerce · Objeto</p><h3>Da vitrine ao carrinho.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="3">Ver entregáveis</button>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-solution="sites">
           <a href="./experiencias/restaurante.html" data-work="4">
             <img src="./assets/work-restaurante.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Gastronomia · Brasa & Sal</p><h3>Uma mesa à sua escolha.</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-card-copy"><p class="eyebrow">Gastronomia · Brasa &amp; Sal</p><h3>Uma mesa à sua escolha.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="4">Ver entregáveis</button>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-solution="sites">
           <a href="./experiencias/imobiliaria.html" data-work="5">
             <img src="./assets/work-imobiliaria.webp" width="720" height="338" alt="" loading="lazy">
-            <div class="project-card-copy"><p class="eyebrow">Imóveis · Linha Casa</p><h3>O imóvel certo, em poucos cliques.</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-card-copy"><p class="eyebrow">Imóveis · Linha Casa</p><h3>O imóvel certo, em poucos cliques.</h3><span class="project-test">Testar experiência</span><span class="project-arrow" aria-hidden="true">↗</span></div>
           </a>
           <button class="project-details" type="button" data-work-details="5">Ver entregáveis</button>
         </article>

@@ -166,6 +166,41 @@ const workItems = [
   }
 ];
 
+const portfolioToolbar = document.querySelector("[data-portfolio-toolbar]");
+const portfolioCount = portfolioToolbar.querySelector("[data-portfolio-count]");
+const portfolioFilters = [...portfolioToolbar.querySelectorAll("[data-portfolio-filter]")];
+const portfolioCards = [...document.querySelectorAll("#portfolio-grid [data-solution]")];
+const portfolioFilterKey = "studio-portfolio-solution-filter";
+
+function updatePortfolio(button) {
+  const filter = button.dataset.portfolioFilter;
+  portfolioFilters.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+  let visible = 0;
+  portfolioCards.forEach(card => {
+    card.hidden = filter !== "todos" && card.dataset.solution !== filter;
+    if (!card.hidden) visible += 1;
+  });
+  portfolioCount.textContent = visible === 1 ? "1 experiência" : visible + " experiências";
+}
+
+let previousPortfolioFilter;
+try {
+  previousPortfolioFilter = sessionStorage.getItem(portfolioFilterKey);
+} catch {
+  // Filters remain usable when storage is blocked.
+}
+updatePortfolio(portfolioFilters.find(button => button.dataset.portfolioFilter === previousPortfolioFilter) ?? portfolioFilters[0]);
+portfolioToolbar.hidden = false;
+
+portfolioFilters.forEach(button => button.addEventListener("click", () => {
+  updatePortfolio(button);
+  try {
+    sessionStorage.setItem(portfolioFilterKey, button.dataset.portfolioFilter);
+  } catch {
+    // The current selection remains available on the page.
+  }
+}));
+
 const workDialog = document.querySelector(".work-dialog");
 const workLinks = [...document.querySelectorAll("[data-work]")];
 const workDetails = [...document.querySelectorAll("[data-work-details]")];
