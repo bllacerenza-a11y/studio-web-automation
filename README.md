@@ -1,9 +1,11 @@
 # Studio Web Automation
 
-Portfólio do estúdio de design, desenvolvimento e automação. O laboratório apresenta um estudo interativo de vitrine, encaminhamento de pedidos e painel de atendimento. A jornada funciona no navegador e usa dados de exemplo.
+Portfólio comercial do estúdio de design, desenvolvimento e automação. A vitrine leva a três experiências interativas com dados de teste.
+
+- AURA: site de interiores com galeria e briefing em etapas.
+- Relay: central de automações com cenários, falha simulada e histórico.
+- Atlas: painel comercial com busca, filtros e edição de oportunidades.
 
 [Acesse o portfólio](https://bllacerenza-a11y.github.io/studio-web-automation/)
 
-## Executar localmente
-
-Sirva a raiz com um servidor estático, por exemplo `python -m http.server 8000`, e acesse `http://localhost:8000`. O GitHub Pages publica os arquivos estáticos da raiz de `main`.
+Sirva a raiz com um servidor estático para executar localmente. O GitHub Pages publica os arquivos da raiz de `main`.

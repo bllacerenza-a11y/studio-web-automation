@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Explore a galeria AURA e percorra uma jornada de orçamento para um projeto de interiores.">
+  <title>AURA — Design de interiores | Studio Web Automation</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./experiencias.css?v=1">
+  <script src="./aura.js?v=1" defer></script>
+</head>
+<body class="aura" id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="studio-bar"><a href="../#projetos">← Portfólio do estúdio</a><span>Experiências do Studio Web Automation</span></div>
+  <header class="app-header"><a class="product-name" href="#inicio">AURA<span>Estúdio de interiores</span></a><nav aria-label="Seções AURA"><a href="#ambientes">Ambientes</a><a href="#metodo">Método</a><a href="#briefing">Planejar projeto ↗</a></nav></header>
+  <main id="conteudo" tabindex="-1">
+    <section class="aura-hero">
+      <img src="../assets/aura.webp" width="900" height="600" alt="" fetchpriority="high">
+      <div class="aura-hero-copy"><p class="kicker">Arquitetura de interiores</p><h1>Espaços para<br><em>viver bem.</em></h1><p>Materiais naturais, luz e desenho sob medida para transformar o jeito de habitar.</p><a class="action primary" href="#ambientes">Explorar ambientes ↓</a></div>
+    </section>
+    <section class="case-wrap aura-places" id="ambientes">
+      <p class="kicker">Galeria de interiores</p><h2>Três formas de habitar.</h2>
+      <div class="option-row" data-enhanced role="group" aria-label="Escolher ambiente">
+        <button type="button" data-room="0" aria-pressed="true">01 · Sala Aura</button>
+        <button type="button" data-room="1" aria-pressed="false">02 · Apartamento Luz</button>
+        <button type="button" data-room="2" aria-pressed="false">03 · Casa Jardim</button>
+      </div>
+      <figure class="room-figure">
+        <img src="../assets/aura.webp" width="900" height="600" alt="Sala com arco em travertino e sofá em veludo escuro" data-room-image>
+        <figcaption aria-live="polite"><span class="kicker" data-room-kind>Interiores residenciais</span><h3 data-room-title>Sala Aura</h3><p data-room-copy>Luz baixa, travertino e veludo em uma sala que convida a desacelerar.</p></figcaption>
+      </figure>
+    </section>
+    <section class="aura-method" id="metodo">
+      <div class="case-wrap"><p class="kicker">Nosso método</p><h2>Do primeiro traço à escolha dos materiais.</h2>
+        <ol class="method-grid"><li><h3>Escuta</h3><p>Rotina, prioridades e a maneira como cada espaço precisa funcionar.</p></li><li><h3>Conceito</h3><p>Composição, referências e estudos de materiais apresentados em conjunto.</p></li><li><h3>Detalhamento</h3><p>Decisões traduzidas em medidas, acabamentos e soluções para execução.</p></li></ol>
+      </div>
+    </section>
+    <section class="case-wrap brief-layout" id="briefing">
+      <div><p class="kicker">Planejamento</p><h2>Seu próximo espaço.</h2><p>Escolha algumas características para montar um briefing de projeto. Os dados ficam no seu navegador durante a visita.</p></div>
+      <noscript><p>Ative o JavaScript para montar e revisar o briefing interativo.</p></noscript>
+      <form class="demo-form brief-form" data-enhanced data-brief>
+        <fieldset data-brief-stage="0">
+          <legend>1 de 2 · O ambiente</legend>
+          <label>Tipo de projeto<select name="tipo" required><option value="">Selecione</option><option>Apartamento</option><option>Casa</option><option>Ambiente comercial</option></select></label>
+          <label>Área aproximada<select name="area" required><option value="">Selecione</option><option>Até 60 m²</option><option>61–120 m²</option><option>Mais de 120 m²</option></select></label>
+          <button class="action primary" type="button" data-brief-next>Continuar →</button>
+        </fieldset>
+        <fieldset data-brief-stage="1" disabled hidden>
+          <legend>2 de 2 · A prioridade</legend>
+          <label>O que você quer desenvolver?<select name="prioridade" required><option value="">Selecione</option><option>Reforma de interiores</option><option>Projeto completo de interiores</option><option>Consultoria de materiais</option></select></label>
+          <label>Quando pretende começar?<select name="prazo" required><option value="">Selecione</option><option>Nos próximos 3 meses</option><option>Entre 3 e 6 meses</option><option>Ainda estou planejando</option></select></label>
+          <div class="button-row"><button class="action secondary" type="button" data-brief-back>Voltar</button><button class="action primary" type="submit">Montar meu briefing</button></div>
+        </fieldset>
+        <section class="brief-review" tabindex="-1" data-brief-result hidden aria-labelledby="brief-result-title">
+          <h3 id="brief-result-title">Seu briefing está pronto.</h3><p>Revise as escolhas para o seu projeto de interiores.</p>
+          <dl data-brief-summary></dl><button class="action secondary" type="button" data-brief-edit>Editar escolhas</button>
+        </section>
+      </form>
+    </section>
+  </main>
+  <footer class="case-footer">
+    <nav aria-label="Outras experiências"><a href="./aura.html" aria-current="page">AURA · Site</a><a href="./relay.html">Relay · Automação</a><a href="./atlas.html">Atlas · Aplicação</a></nav>
+    <a class="action primary" href="../#contato">Quero um projeto assim ↗</a>
+  </footer>
+</body>
+</html>

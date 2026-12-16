@@ -153,6 +153,7 @@ const workItems = [
 
 const workDialog = document.querySelector(".work-dialog");
 const workLinks = [...document.querySelectorAll("[data-work]")];
+const workDetails = [...document.querySelectorAll("[data-work-details]")];
 const workDemo = workDialog.querySelector("[data-work-demo]");
 const workContact = workDialog.querySelector("[data-work-contact]");
 const scopeButtons = [...document.querySelectorAll("[data-scope]")];
@@ -179,9 +180,10 @@ scopeButtons.forEach(button => button.addEventListener("click", () => {
 }));
 
 if (typeof workDialog.showModal === "function") {
-  workLinks.forEach((link, index) => link.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
+  document.body.classList.add("with-details");
+  workDetails.forEach((button, index) => button.addEventListener("click", () => {
+    const link = workLinks[index];
+    workDemo.href = link.href;
     currentWork = index;
     const work = workItems[index];
     const image = workDialog.querySelector(".work-detail-image");
@@ -196,14 +198,6 @@ if (typeof workDialog.showModal === "function") {
     }));
     workDialog.showModal();
   }));
-
-  workDemo.addEventListener("click", event => {
-    event.preventDefault();
-    workDialog.close();
-    selectScene(currentWork);
-    if (!scrollScenesEnabled()) lab.querySelector(".lab-console").scrollIntoView({ block: "start" });
-    pickers[currentWork].focus({ preventScroll: true });
-  });
 
   workContact.addEventListener("click", () => {
     workDialog.close();

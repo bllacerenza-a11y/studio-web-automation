@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Navegue pelo Atlas, filtre registros e teste a criação e a edição de oportunidades em um painel comercial.">
+  <title>Atlas — Painel de oportunidades | Studio Web Automation</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./experiencias.css?v=1">
+  <script src="./atlas.js?v=1" defer></script>
+</head>
+<body class="atlas" id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="studio-bar"><a href="../#projetos">← Portfólio do estúdio</a><span>Experiências do Studio Web Automation</span></div>
+  <header class="app-header"><a class="product-name" href="#inicio"><i aria-hidden="true">◈</i> Atlas</a><nav aria-label="Seções Atlas"><a href="#visao-geral">Visão geral</a><a href="#oportunidades">Oportunidades</a></nav></header>
+  <main id="conteudo" tabindex="-1">
+    <div class="case-wrap atlas-workspace">
+      <section id="visao-geral" class="atlas-overview">
+        <div class="atlas-head"><div><p class="kicker">Visão geral</p><h1>Pipeline comercial</h1><p>Uma visão das oportunidades e de seus próximos passos.</p></div><button type="button" class="action primary" data-new data-enhanced>＋ Nova oportunidade</button></div>
+        <div class="metrics" aria-label="Totais de oportunidades">
+          <article><p>Total no pipeline</p><strong data-metric="total">4</strong></article><article><p>Em negociação</p><strong data-metric="negociacao">1</strong></article><article><p>Concluídas</p><strong data-metric="ganha">1</strong></article>
+        </div>
+      </section>
+      <section class="atlas-records" id="oportunidades">
+        <div class="atlas-records-head"><div><h2>Oportunidades</h2><p data-result-count role="status">4 oportunidades</p></div><button class="action secondary" type="button" data-reset data-enhanced>Restaurar exemplos</button></div>
+        <div class="atlas-filters" data-enhanced>
+          <label>Buscar oportunidade<input type="search" data-search></label>
+          <label>Etapa<select data-status><option value="todas">Todas</option><option value="nova">Nova</option><option value="negociacao">Em negociação</option><option value="ganha">Concluída</option></select></label>
+        </div>
+        <noscript><p>Ative o JavaScript para buscar, cadastrar e mover oportunidades entre etapas.</p></noscript>
+        <ul class="opportunities" data-records>
+          <li><div><strong>Casa Jardim</strong><p>Projeto residencial</p></div><span class="atlas-badge nova">Nova</span></li>
+          <li><div><strong>Apartamento Luz</strong><p>Reforma de interiores</p></div><span class="atlas-badge negociacao">Em negociação</span></li>
+          <li><div><strong>Ateliê Nascente</strong><p>Ambiente comercial</p></div><span class="atlas-badge nova">Nova</span></li>
+          <li><div><strong>Estúdio Verde</strong><p>Consultoria de materiais</p></div><span class="atlas-badge ganha">Concluída</span></li>
+        </ul>
+        <p class="atlas-feedback" role="status" data-atlas-feedback>Os dados de teste ficam neste navegador.</p>
+      </section>
+    </div>
+    <dialog class="atlas-dialog" aria-labelledby="atlas-dialog-title">
+      <div class="atlas-dialog-head"><h2 id="atlas-dialog-title">Nova oportunidade</h2><button type="button" class="close" aria-label="Fechar oportunidade" data-close>×</button></div>
+      <form class="demo-form" data-record-form>
+        <label>Nome da oportunidade<input name="nome" type="text" maxlength="60" required autofocus></label>
+        <label>Tipo de projeto<select name="tipo"><option>Projeto residencial</option><option>Reforma de interiores</option><option>Ambiente comercial</option><option>Consultoria de materiais</option></select></label>
+        <label>Etapa<select name="etapa"><option value="nova">Nova</option><option value="negociacao">Em negociação</option><option value="ganha">Concluída</option></select></label>
+        <button class="action primary" type="submit">Salvar oportunidade</button>
+      </form>
+    </dialog>
+    <dialog class="atlas-dialog" aria-labelledby="atlas-reset-title" data-reset-dialog><div class="atlas-dialog-head"><h2 id="atlas-reset-title">Restaurar exemplos?</h2></div><p>As alterações desta experiência neste navegador serão descartadas.</p><form method="dialog" class="button-row"><button class="action secondary" value="cancelar" autofocus>Cancelar</button><button class="action primary" value="restaurar">Restaurar</button></form></dialog>
+  </main>
+  <footer class="case-footer">
+    <nav aria-label="Outras experiências"><a href="./aura.html">AURA · Site</a><a href="./relay.html">Relay · Automação</a><a href="./atlas.html" aria-current="page">Atlas · Aplicação</a></nav>
+    <a class="action primary" href="../#contato">Quero um projeto assim ↗</a>
+  </footer>
+</body>
+</html>

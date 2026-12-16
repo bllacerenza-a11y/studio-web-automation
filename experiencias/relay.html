@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Escolha um cenário, execute uma automação e acompanhe cada etapa, incluindo uma falha de integração e sua recuperação.">
+  <title>Relay — Automações em execução | Studio Web Automation</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./experiencias.css?v=1">
+  <script src="./relay.js?v=1" defer></script>
+</head>
+<body class="relay" id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="studio-bar"><a href="../#projetos">← Portfólio do estúdio</a><span>Experiências do Studio Web Automation</span></div>
+  <header class="app-header"><a class="product-name" href="#inicio"><i aria-hidden="true">↯</i> Relay</a><nav aria-label="Seções Relay"><a href="#fluxos">Fluxos</a><a href="#historico">Histórico</a></nav></header>
+  <main id="conteudo" tabindex="-1">
+    <section class="case-wrap relay-intro">
+      <p class="kicker">Operações & integrações</p><h1>Todo evento tem<br><em>um próximo passo.</em></h1>
+      <p>Execute fluxos com dados de exemplo, acompanhe as etapas e veja como uma integração pode sinalizar uma falha.</p>
+    </section>
+    <section class="case-wrap relay-work" id="fluxos" aria-labelledby="relay-title">
+      <div class="relay-sidebar"><h2 id="relay-title">Escolha um fluxo</h2>
+        <div class="relay-options" role="group" aria-label="Cenários de automação" data-enhanced>
+          <button type="button" data-flow="lead" aria-pressed="true"><b>01</b><span>Captação de contatos<small>Formulário → CRM</small></span></button>
+          <button type="button" data-flow="agenda" aria-pressed="false"><b>02</b><span>Confirmação de agenda<small>Reserva → calendário</small></span></button>
+          <button type="button" data-flow="pagamento" aria-pressed="false"><b>03</b><span>Pedido pago<small>Pagamento → operação</small></span></button>
+        </div>
+        <noscript><p>Ative o JavaScript para executar os três cenários de automação.</p></noscript>
+      </div>
+      <div class="flow-board">
+        <div class="flow-board-head"><div><p class="kicker">Fluxo selecionado</p><h3 data-flow-title>Captação de contatos</h3></div><span data-run-status role="status">Pronto para executar</span></div>
+        <ol class="relay-steps">
+          <li><span class="step-marker" aria-hidden="true">01</span><div><h4>Receber contato</h4><p>Formulário comercial</p></div><span class="stage-state">Aguardando</span></li>
+          <li><span class="step-marker" aria-hidden="true">02</span><div><h4>Validar e normalizar</h4><p>Campos e origem da oportunidade</p></div><span class="stage-state">Aguardando</span></li>
+          <li><span class="step-marker" aria-hidden="true">03</span><div><h4>Registrar no CRM</h4><p>Criação do registro comercial</p></div><span class="stage-state">Aguardando</span></li>
+        </ol>
+        <form class="relay-actions" data-enhanced data-relay-form>
+          <label class="check-label"><input type="checkbox" name="falha"> Simular falha de integração</label>
+          <button class="action primary" type="submit">Executar fluxo <span aria-hidden="true">▶</span></button>
+        </form>
+      </div>
+    </section>
+    <section class="case-wrap relay-history" id="historico">
+      <p class="kicker">Log da sessão</p><h2>Histórico de execuções</h2>
+      <p data-history-empty>Nenhuma execução nesta sessão. Execute um fluxo para ver seu registro.</p><ol data-history></ol>
+    </section>
+  </main>
+  <footer class="case-footer">
+    <nav aria-label="Outras experiências"><a href="./aura.html">AURA · Site</a><a href="./relay.html" aria-current="page">Relay · Automação</a><a href="./atlas.html">Atlas · Aplicação</a></nav>
+    <a class="action primary" href="../#contato">Quero um projeto assim ↗</a>
+  </footer>
+</body>
+</html>
