@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Explore o catálogo da Objeto, monte seu carrinho e conclua um pedido de teste.">
+  <title>Objeto — Design para o cotidiano | Studio Web Automation</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./experiencias.css?v=1">
+  <link rel="stylesheet" href="./nichos.css?v=1">
+  <script src="./loja.js?v=1" defer></script>
+</head>
+<body class="loja" id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="studio-bar"><a href="../#projetos">← Portfólio do estúdio</a><span>Experiências do Studio Web Automation</span></div>
+  <header class="app-header"><a class="product-name" href="#inicio">objeto<span>casa & design</span></a><nav aria-label="Seções Objeto"><a href="#colecao">Coleção</a><button class="action secondary" type="button" data-cart-open data-enhanced>Carrinho <span data-cart-count>0</span></button></nav></header>
+  <main id="conteudo" tabindex="-1">
+    <section class="niche-hero shop-hero">
+      <div class="niche-copy"><p class="kicker">Casa & design</p><h1>Design que<br>mora com você.</h1><p>Objetos com cor, textura e personalidade para o espaço que você chama de casa.</p><a class="action primary" href="#colecao">Ver coleção ↓</a></div>
+      <img src="../assets/objeto-lumen.webp" width="680" height="680" alt="Luminária azul cobalto sobre fundo lavanda" fetchpriority="high">
+    </section>
+    <section class="case-wrap niche-section" id="colecao">
+      <div class="niche-intro"><div><p class="kicker">Coleção Objeto</p><h2>Escolha seus objetos.</h2></div><p>Monte um carrinho e experimente a jornada de compra com produtos de teste.</p></div>
+      <div class="niche-tabs" role="group" aria-label="Categoria de produtos" data-enhanced>
+        <button type="button" data-shop-filter="Todos" aria-pressed="true">Todos</button><button type="button" data-shop-filter="Iluminação" aria-pressed="false">Iluminação</button><button type="button" data-shop-filter="Mesa" aria-pressed="false">Mesa</button><button type="button" data-shop-filter="Têxteis" aria-pressed="false">Têxteis</button>
+      </div>
+      <p class="niche-status" role="status" data-shop-status data-enhanced>4 produtos na coleção.</p>
+      <noscript><p>Ative o JavaScript para adicionar produtos ao carrinho.</p></noscript>
+      <div class="shop-grid">
+        <article class="shop-card" data-product="lumen" data-category="Iluminação" data-price="34900">
+          <img src="../assets/objeto-lumen.webp" width="680" height="680" alt="Luminária de mesa azul em forma de cogumelo" loading="lazy">
+          <div class="shop-card-copy"><p class="kicker">Iluminação</p><h3>Luminária Lumen</h3><p>Metal esmaltado em azul cobalto.</p><div><strong>R$ 349,00</strong><button type="button" class="action secondary" data-add="lumen" aria-label="Adicionar Luminária Lumen" data-enhanced>Adicionar +</button></div></div>
+        </article>
+        <article class="shop-card" data-product="ambar" data-category="Mesa" data-price="12900">
+          <img src="../assets/objeto-ambar.webp" width="680" height="680" alt="Dois copos de vidro em tom âmbar" loading="lazy">
+          <div class="shop-card-copy"><p class="kicker">Mesa</p><h3>Copos Âmbar</h3><p>Dupla de copos em vidro canelado.</p><div><strong>R$ 129,00</strong><button type="button" class="action secondary" data-add="ambar" aria-label="Adicionar Copos Âmbar" data-enhanced>Adicionar +</button></div></div>
+        </article>
+        <article class="shop-card" data-product="linha" data-category="Têxteis" data-price="21900">
+          <img src="../assets/objeto-linha.webp" width="680" height="680" alt="Manta com listras azul-marinho e creme" loading="lazy">
+          <div class="shop-card-copy"><p class="kicker">Têxteis</p><h3>Manta Linha</h3><p>Trama macia em listras azul-marinho.</p><div><strong>R$ 219,00</strong><button type="button" class="action secondary" data-add="linha" aria-label="Adicionar Manta Linha" data-enhanced>Adicionar +</button></div></div>
+        </article>
+        <article class="shop-card" data-product="duna" data-category="Mesa" data-price="15900">
+          <img src="../assets/objeto-duna.webp" width="680" height="680" alt="Vaso escultórico em cerâmica creme" loading="lazy">
+          <div class="shop-card-copy"><p class="kicker">Mesa</p><h3>Vaso Duna</h3><p>Cerâmica fosca de forma orgânica.</p><div><strong>R$ 159,00</strong><button type="button" class="action secondary" data-add="duna" aria-label="Adicionar Vaso Duna" data-enhanced>Adicionar +</button></div></div>
+        </article>
+      </div>
+    </section>
+    <dialog class="niche-dialog cart-dialog" aria-labelledby="cart-title">
+      <div class="niche-dialog-head"><h2 id="cart-title">Seu carrinho</h2><button class="close" type="button" data-cart-close aria-label="Fechar carrinho" autofocus>×</button></div>
+      <p class="niche-status" data-cart-status role="status"></p>
+      <div data-cart-content>
+        <ul class="cart-items" data-cart-items aria-label="Itens do carrinho"></ul>
+        <div class="cart-payment" data-cart-payment>
+          <label for="shipping">Entrega</label><select id="shipping" data-shipping><option value="0">Retirar na loja · grátis</option><option value="2490">Entrega padrão · R$ 24,90</option></select>
+          <dl><div><dt>Subtotal</dt><dd data-subtotal></dd></div><div><dt>Entrega</dt><dd data-freight></dd></div><div><dt>Total do pedido</dt><dd data-total></dd></div></dl>
+          <button class="action primary" type="button" data-checkout>Revisar pedido →</button>
+        </div>
+      </div>
+      <section data-checkout-review hidden><h3>Revise o pedido de teste</h3><p data-checkout-summary></p><div class="button-row"><button class="action secondary" type="button" data-cart-back>Voltar ao carrinho</button><button class="action primary" type="button" data-place-order>Concluir pedido de teste</button></div></section>
+      <section data-order-result hidden><h3>Pedido de teste concluído.</h3><p data-order-summary></p><button class="action secondary" type="button" data-cart-done>Voltar à coleção</button></section>
+    </dialog>
+  </main>
+  <footer class="case-footer">
+    <nav aria-label="Experiências do portfólio"><a href="./aura.html">AURA</a><a href="./relay.html">Relay</a><a href="./atlas.html">Atlas</a><a href="./loja.html" aria-current="page">Objeto</a><a href="./restaurante.html">Brasa & Sal</a><a href="./imobiliaria.html">Linha Casa</a></nav>
+    <a class="action primary" href="../#contato">Quero um projeto assim ↗</a>
+  </footer>
+</body>
+</html>

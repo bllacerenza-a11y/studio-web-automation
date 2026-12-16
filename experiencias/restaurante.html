@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Explore o cardápio do Brasa & Sal e teste a reserva de mesa por data, turno e tamanho do grupo.">
+  <title>Brasa & Sal — Bistrô contemporâneo | Studio Web Automation</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./experiencias.css?v=1">
+  <link rel="stylesheet" href="./nichos.css?v=1">
+  <script src="./restaurante.js?v=1" defer></script>
+</head>
+<body class="restaurante" id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="studio-bar"><a href="../#projetos">← Portfólio do estúdio</a><span>Experiências do Studio Web Automation</span></div>
+  <header class="app-header"><a class="product-name" href="#inicio">Brasa & Sal</a><nav aria-label="Seções Brasa e Sal"><a href="#cardapio">Cardápio</a><a href="#reservas">Reservar mesa ↗</a></nav></header>
+  <main id="conteudo" tabindex="-1">
+    <section class="niche-hero resto-hero">
+      <img src="../assets/brasa-mesa.webp" width="1400" height="933" alt="" fetchpriority="high">
+      <div class="niche-copy"><p class="kicker">Bistrô contemporâneo</p><h1>À mesa,<br><em>sem pressa.</em></h1><p>Ingredientes da estação, fogo e pratos feitos para dividir.</p><a class="action primary" href="#reservas">Escolher uma mesa ↓</a></div>
+    </section>
+    <section class="case-wrap niche-section" id="cardapio">
+      <div class="niche-intro"><div><p class="kicker">À la carte</p><h2>Da brasa à mesa.</h2></div><p>Uma cozinha de ingredientes simples, boas texturas e sabores que pedem mais uma garfada.</p></div>
+      <div class="niche-tabs" data-enhanced role="group" aria-label="Categoria do cardápio"><button type="button" data-menu="Entradas" aria-pressed="true">Entradas</button><button type="button" data-menu="Principais" aria-pressed="false">Principais</button><button type="button" data-menu="Sobremesas" aria-pressed="false">Sobremesas</button></div>
+      <div class="menu-list"><section class="menu-group" data-menu-group="Entradas"><h3>Entradas</h3><article><div><h4>Abóbora tostada</h4><p>Creme de coalhada, sementes e óleo de ervas.</p></div><strong>R$ 36</strong></article><article><div><h4>Pão de fermentação natural</h4><p>Manteiga da casa e sal marinho.</p></div><strong>R$ 24</strong></article></section><section class="menu-group" data-menu-group="Principais"><h3>Principais</h3><article><div><h4>Peixe na brasa</h4><p>Limão tostado, ervas frescas e legumes da estação.</p></div><strong>R$ 82</strong></article><article><div><h4>Arroz de cogumelos</h4><p>Cremosidade de queijo curado e cogumelos na chapa.</p></div><strong>R$ 68</strong></article></section><section class="menu-group" data-menu-group="Sobremesas"><h3>Sobremesas</h3><article><div><h4>Pudim da casa</h4><p>Baunilha, caramelo escuro e uma pitada de flor de sal.</p></div><strong>R$ 28</strong></article><article><div><h4>Chocolate & café</h4><p>Creme de chocolate e crocante de cacau.</p></div><strong>R$ 32</strong></article></section></div>
+    </section>
+    <section class="resto-booking" id="reservas">
+      <div class="case-wrap niche-section booking-layout">
+        <div><p class="kicker">Reserve a mesa</p><h2>Tem lugar<br><em>para você.</em></h2><p>Escolha data, turno e tamanho do grupo para consultar a disponibilidade e fazer uma reserva de teste.</p><noscript><p>Ative o JavaScript para explorar os horários da reserva.</p></noscript></div>
+        <form class="demo-form booking-form" data-enhanced data-booking>
+          <div class="booking-fields">
+            <label>Data<select name="dia" required></select></label>
+            <label>Pessoas<select name="pessoas"><option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option><option value="5">5 pessoas</option><option value="6">6 pessoas</option><option value="7">7 pessoas</option><option value="8">8 pessoas</option></select></label>
+            <label>Turno<select name="turno"><option value="jantar">Jantar</option><option value="almoco">Almoço</option></select></label>
+          </div>
+          <fieldset class="booking-times"><legend>Horários disponíveis</legend><p data-time-status role="status"></p><div class="time-options" data-times></div></fieldset>
+          <button class="action primary" type="submit" data-book-submit disabled>Confirmar reserva de teste</button>
+        </form>
+        <section class="booking-confirmation" data-book-confirmation hidden tabindex="-1"><p class="kicker">Reserva de teste</p><h3>Mesa reservada.</h3><p data-book-summary></p><button class="action secondary" type="button" data-book-cancel>Cancelar reserva de teste</button></section>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer">
+    <nav aria-label="Experiências do portfólio"><a href="./aura.html">AURA</a><a href="./relay.html">Relay</a><a href="./atlas.html">Atlas</a><a href="./loja.html">Objeto</a><a href="./restaurante.html" aria-current="page">Brasa & Sal</a><a href="./imobiliaria.html">Linha Casa</a></nav>
+    <a class="action primary" href="../#contato">Quero um projeto assim ↗</a>
+  </footer>
+</body>
+</html>

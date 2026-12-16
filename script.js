@@ -148,6 +148,21 @@ const workItems = [
     description: "Uma aplicação sob medida para reunir oportunidades, filtrar atendimentos e dar visibilidade ao trabalho da equipe.",
     deliverables: ["Painéis e fluxos internos de trabalho", "Estados, filtros e visualização de registros", "Estrutura para portais, MVPs e produtos SaaS"],
     scope: "Aplicações web"
+  },
+  {
+    description: "Uma loja de design com catálogo por categoria, carrinho editável e checkout de teste.",
+    deliverables: ["Catálogo responsivo com filtros","Carrinho com quantidades e entrega","Revisão e conclusão do pedido"],
+    scope: "Sites e experiências"
+  },
+  {
+    description: "Um bistrô com cardápio por categoria e reserva de mesa por data, turno e número de pessoas.",
+    deliverables: ["Cardápio digital por categoria","Horários de acordo com a seleção","Confirmação e cancelamento da reserva"],
+    scope: "Sites e experiências"
+  },
+  {
+    description: "Uma imobiliária com filtros combináveis, ordenação por preço e ficha de detalhes.",
+    deliverables: ["Busca por bairro, tipo, quartos e preço","Grade com ordenação e estado sem resultados","Ficha com foto e atributos"],
+    scope: "Sites e experiências"
   }
 ];
 

@@ -1,0 +1,126 @@
+.loja{--bg:#f4f2fc;--panel:#fbfaff;--ink:#20204e;--muted:#4e4d77;--line:#a29bc8;--accent:#3928b6;--accent-hover:#2d1d95;--on-accent:#fff;--radius:8px;--focus:#5233ce}
+.restaurante{--bg:#112b26;--panel:#183730;--ink:#fff2d9;--muted:#decfba;--line:#878676;--accent:#fed2a0;--accent-hover:#ffe2c0;--on-accent:#271f16;--radius:3px;--focus:#ffddac;color-scheme:dark}
+.imobiliaria{--bg:#f4f2ec;--panel:#fffefa;--ink:#20322b;--muted:#4b6057;--line:#98a59c;--accent:#214639;--accent-hover:#337259;--on-accent:#fff;--radius:4px;--focus:#39745b}
+.niche-section{padding-block:clamp(48px,7vw,100px)}
+.niche-intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.7fr);align-items:end;gap:15px 40px;margin-bottom:28px}
+.niche-intro>p,.niche-copy>p:not(.kicker){font-size:clamp(.95rem,1.4vw,1.13rem);line-height:1.65;color:var(--muted)}
+.niche-section h2{font-size:clamp(2.15rem,5.4vw,5.5rem);line-height:1.05;letter-spacing:-.067em;margin:8px 0 0}
+.niche-hero{position:relative;isolation:isolate;overflow:hidden}
+.niche-copy{position:relative;padding:clamp(30px,6vw,100px) var(--gutter)}
+.niche-copy h1{font-size:clamp(3.1rem,8.45vw,9.4rem);line-height:.94;letter-spacing:-.079em;margin:12px 0 22px}
+.niche-copy h1 em,.resto-booking h2 em{font-family:Georgia,serif;font-weight:400}
+.niche-copy>p:not(.kicker){max-width:405px;margin-bottom:22px}
+.niche-tabs{margin-bottom:10px}
+.niche-tabs button{min-height:44px;margin:0 5px 7px 0;padding:6px 13px;border-radius:30px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:.81rem;font-weight:800}
+.niche-tabs button:hover{border-color:var(--focus)}
+.niche-tabs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.niche-status{min-height:1.5em;font-size:.82rem;color:var(--muted);line-height:1.5;margin:7px 0 14px}
+.niche-dialog{width:min(540px,calc(100% - 26px));max-height:calc(100% - 28px);overflow:auto;padding:clamp(13px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+.niche-dialog::backdrop{background:#17152aae}
+.niche-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.niche-dialog h2{font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.06em;line-height:1.1}
+.niche-dialog .close{flex:none}
+.niche-dialog h3{margin:11px 0;font-size:1.2rem}
+.niche-dialog p{line-height:1.5}
+.niche-dialog .button-row{margin-top:13px}
+
+/* Objeto */
+.loja .product-name{font-size:2.2rem;line-height:.92;letter-spacing:-.095em}
+.loja .product-name span{font-size:.67rem;letter-spacing:.02em}
+.shop-hero{display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);align-items:center;background:#dfdbfa}
+.shop-hero>img{width:100%;height:100%;max-height:720px;object-fit:cover}
+.shop-hero .niche-copy{padding-right:14px}
+.shop-hero .niche-copy h1{font-size:clamp(2.9rem,7.4vw,8rem)}
+.shop-grid,.property-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(11px,1.7vw,23px)}
+.shop-card,.property-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shop-card img{width:100%;aspect-ratio:1;object-fit:cover}
+.shop-card-copy,.property-copy{padding:clamp(10px,1.55vw,21px)}
+.shop-card h3,.property-card h3{font-size:clamp(1.19rem,2vw,1.85rem);line-height:1.15;letter-spacing:-.05em;margin:5px 0}
+.shop-card-copy p:not(.kicker),.property-copy p:not(.kicker){font-size:.79rem;line-height:1.5;color:var(--muted)}
+.shop-card-copy>div,.property-copy>div{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;margin-top:11px}
+.shop-card strong,.property-card strong{font-size:.83rem}
+.shop-card .action,.property-card .action{font-size:.75rem;padding:6px 9px}
+.cart-dialog{margin:8px 8px 8px auto;min-height:min(630px,calc(100% - 16px))}
+.cart-items{list-style:none;margin:0;padding:0}
+.cart-items li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-items img{width:62px;height:62px;object-fit:cover;border-radius:6px}
+.cart-items p{font-size:.84rem;color:var(--muted)}
+.cart-item-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+.cart-item-controls button{min-width:36px;min-height:44px;padding:5px 8px;font-size:.74rem}
+.cart-payment{padding-top:14px}
+.cart-payment label,.real-filters label{display:block;font-size:.79rem;font-weight:800}
+.cart-payment select,.real-filters select{display:block;width:100%;min-width:0;min-height:44px;margin-top:4px;padding:5px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--ink)}
+.cart-payment dl div{display:flex;justify-content:space-between;gap:9px;padding:5px 0;font-size:.86rem}
+.cart-payment dl div:last-child{border-top:1px solid var(--line);font-weight:800}
+.cart-payment dd{margin:0}
+.cart-dialog [data-order-result] .action{margin-top:13px}
+
+/* Brasa & Sal */
+.restaurante .product-name,.restaurante h1,.restaurante h2,.restaurante h3{font-family:var(--serif);font-weight:400}
+.restaurante strong{font-weight:800}
+.resto-hero,.real-hero{display:grid;align-items:end;min-height:clamp(470px,72svh,760px)}
+.resto-hero>img,.real-hero>img,.resto-hero::after,.real-hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover}
+.resto-hero>img{object-position:58% 54%}
+.resto-hero::after{content:"";background:linear-gradient(90deg,#0c1e1bee,#0c1e1b8a 42%,#0c1e1b16 78%),linear-gradient(0deg,#0c1e1b8a 0%,transparent 49%)}
+.resto-hero .niche-copy h1{letter-spacing:-.052em;margin-top:clamp(18px,2vw,32px)}
+.resto-hero h1 em{color:#ffcf9e}
+.resto-hero .niche-copy>p{color:#ffe8cf}
+.menu-list{max-width:850px}
+.menu-group{margin-top:20px;border-top:1px solid var(--line)}
+.menu-group h3{font-size:1.7rem;margin:13px 0 4px}
+.menu-group article{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #85857774}
+.menu-group h4{font-size:1rem;margin-bottom:3px}
+.menu-group article p{color:var(--muted);font-size:.83rem;line-height:1.57}
+.menu-group article strong{color:#ffe1ad;white-space:nowrap;font-size:.81rem}
+.resto-booking{background:#213e35;border-block:1px solid #8a9582}
+.booking-layout{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1fr);gap:20px clamp(20px,6vw,100px)}
+.booking-layout>div>p:not(.kicker){margin-top:13px;color:var(--muted);line-height:1.65}
+.booking-form,.booking-confirmation{padding:clamp(14px,3vw,31px);background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.booking-fields{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(85px,.74fr) minmax(85px,.74fr);gap:10px}
+.booking-fields label+label{margin-top:0}
+.booking-times{border:0;padding:0;margin:19px 0 0;min-width:0}
+.booking-times legend{font-size:.9rem;font-weight:800;padding:0}
+.booking-times p{color:var(--muted);font-size:.81rem;margin:7px 0;line-height:1.55}
+.time-options{display:flex;flex-wrap:wrap;gap:6px}
+.time-options .action{margin-top:0}
+.time-options button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.booking-confirmation h3{font-size:clamp(1.6rem,4vw,3rem);margin:12px 0}
+.booking-confirmation .action{margin-top:14px}
+
+/* Linha Casa */
+.imobiliaria .product-name,.imobiliaria h1,.imobiliaria h2,.imobiliaria h3{font-family:var(--serif);font-weight:400}
+.imobiliaria.enhanced .app-header nav a[data-enhanced]{display:inline-flex!important}
+.imobiliaria .product-name{letter-spacing:-.055em}
+.imobiliaria .product-name span{font-family:Manrope,Arial,sans-serif}
+.real-hero{color:#fff9e7;background:#23352d}
+.real-hero>img{object-position:center 57%}
+.real-hero::after{content:"";background:linear-gradient(90deg,#162520ed 0%,#1625209c 42%,#1625201a 80%),linear-gradient(0deg,#11221aa0 0%,transparent 68%)}
+.real-hero .niche-copy h1{font-size:clamp(2.9rem,7.8vw,7.9rem);letter-spacing:-.055em}
+.real-hero .niche-copy p{color:#fff2d8}
+.real-hero .primary{background:#f4edd9;color:#21372d}
+.real-hero .primary:hover{background:#f8e0b2}
+.enhanced .real-filters[data-enhanced]{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:9px;align-items:end;background:var(--panel);padding:14px;border:1px solid var(--line);border-radius:8px}
+.property-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.property-card img,.property-dialog img{width:100%;aspect-ratio:1.95;object-fit:cover}
+.property-copy .property-spec,.property-spec{margin-top:8px;font-weight:800}
+.property-empty{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:23px}
+.property-empty p{margin:8px 0 12px;font-size:.88rem}
+.property-dialog .kicker,.property-dialog [data-detail-copy]{margin-top:12px}
+.property-dialog [data-detail-price]{display:block;margin-top:10px}
+
+@media(max-width:900px){
+  .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .enhanced .real-filters[data-enhanced]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .niche-intro,.booking-layout,.shop-hero{grid-template-columns:minmax(0,1fr)}
+  .shop-hero>img{max-height:290px;object-position:center 52%}
+  .shop-hero .niche-copy{padding-bottom:22px}
+  .shop-hero .niche-copy h1{font-size:clamp(2.8rem,11vw,4.8rem)}
+  .loja .product-name span,.imobiliaria .product-name span{display:none}
+  .booking-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .booking-fields label:first-child{grid-column:1/-1}
+  .enhanced .real-filters[data-enhanced]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .property-grid{grid-template-columns:minmax(0,1fr)}
+  .resto-hero>img{object-position:63% center}
+}

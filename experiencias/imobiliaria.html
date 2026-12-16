@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Explore imóveis de exemplo com filtros por bairro, tipo, quartos e preço, ordenação e detalhes.">
+  <title>Linha Casa — Curadoria de imóveis | Studio Web Automation</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./experiencias.css?v=1">
+  <link rel="stylesheet" href="./nichos.css?v=1">
+  <script src="./imobiliaria.js?v=1" defer></script>
+</head>
+<body class="imobiliaria" id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="studio-bar"><a href="../#projetos">← Portfólio do estúdio</a><span>Experiências do Studio Web Automation</span></div>
+  <header class="app-header"><a class="product-name" href="#inicio">Linha Casa<span>Curadoria de imóveis</span></a><nav aria-label="Seções Linha Casa"><a href="#imoveis">Ver imóveis</a><a href="#busca" data-enhanced>Filtros ↗</a></nav></header>
+  <main id="conteudo" tabindex="-1">
+    <section class="niche-hero real-hero">
+      <img src="../assets/linha-casa.webp" width="1400" height="933" alt="" fetchpriority="high">
+      <div class="niche-copy"><p class="kicker">Imóveis em São Paulo</p><h1>Encontre espaço<br><em>para viver.</em></h1><p>Explore casas, apartamentos e coberturas escolhidos pelo espaço, pela luz e pelo entorno.</p><a class="action primary" href="#imoveis">Explorar imóveis ↓</a></div>
+    </section>
+    <section class="case-wrap niche-section" id="imoveis">
+      <div class="niche-intro"><div><p class="kicker">Venda</p><h2>Explore os imóveis.</h2></div><p>Combine filtros e abra os detalhes de cada imóvel da seleção de exemplo.</p></div>
+      <form class="real-filters" id="busca" data-enhanced>
+        <label>Bairro<select name="bairro"><option value="">Todos</option><option>Alto de Pinheiros</option><option>Pinheiros</option><option>Vila Madalena</option></select></label>
+        <label>Tipo<select name="tipo"><option value="">Todos</option><option>Casa</option><option>Apartamento</option><option>Cobertura</option></select></label>
+        <label>Quartos<select name="quartos"><option value="0">Qualquer</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></label>
+        <label>Preço máximo<select name="preco"><option value="0">Qualquer</option><option value="1000000">R$ 1 milhão</option><option value="1500000">R$ 1,5 milhão</option><option value="3000000">R$ 3 milhões</option></select></label>
+        <label>Ordenar<select name="ordem"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label>
+        <button class="action secondary" type="reset">Limpar filtros</button>
+      </form>
+      <p class="niche-status" role="status" data-property-status>4 imóveis encontrados.</p>
+      <noscript><p>Ative o JavaScript para combinar filtros e abrir detalhes.</p></noscript>
+      <div class="property-grid" data-property-grid>
+        <article class="property-card" data-property="jardim" data-area="Alto de Pinheiros" data-type="Casa" data-rooms="4" data-price="3490000">
+          <img src="../assets/linha-casa.webp" width="1100" height="733" alt="Casa contemporânea com jardim e estrutura de concreto" loading="lazy">
+          <div class="property-copy"><p class="kicker">Casa · Alto de Pinheiros</p><h3>Casa Jardim</h3><p data-property-description>Pátio verde, grandes aberturas e ambientes integrados no pavimento social.</p><p class="property-spec">4 quartos · 245 m²</p><div><strong>R$ 3.490.000</strong><button class="action secondary" type="button" data-property-open aria-label="Ver detalhes de Casa Jardim" data-enhanced>Ver detalhes ↗</button></div></div>
+        </article>
+        <article class="property-card" data-property="luz" data-area="Pinheiros" data-type="Apartamento" data-rooms="2" data-price="1230000">
+          <img src="../assets/linha-apartamento.webp" width="1100" height="733" alt="Apartamento com janelas amplas e vista para a cidade" loading="lazy">
+          <div class="property-copy"><p class="kicker">Apartamento · Pinheiros</p><h3>Apartamento Luz</h3><p data-property-description>Sala com luz natural, vista aberta e planta que conecta cozinha e estar.</p><p class="property-spec">2 quartos · 98 m²</p><div><strong>R$ 1.230.000</strong><button class="action secondary" type="button" data-property-open aria-label="Ver detalhes de Apartamento Luz" data-enhanced>Ver detalhes ↗</button></div></div>
+        </article>
+        <article class="property-card" data-property="terra" data-area="Vila Madalena" data-type="Cobertura" data-rooms="3" data-price="2580000">
+          <img src="../assets/linha-cobertura.webp" width="1100" height="733" alt="Terraço com paisagismo, pergolado e vista para a cidade" loading="lazy">
+          <div class="property-copy"><p class="kicker">Cobertura · Vila Madalena</p><h3>Cobertura Terra</h3><p data-property-description>Terraço com jardim e área de convivência, conectado à sala principal.</p><p class="property-spec">3 quartos · 188 m²</p><div><strong>R$ 2.580.000</strong><button class="action secondary" type="button" data-property-open aria-label="Ver detalhes de Cobertura Terra" data-enhanced>Ver detalhes ↗</button></div></div>
+        </article>
+        <article class="property-card" data-property="calma" data-area="Vila Madalena" data-type="Apartamento" data-rooms="1" data-price="790000">
+          <img src="../assets/aura-luz.webp" width="1100" height="733" alt="Apartamento claro com uma poltrona próxima à janela" loading="lazy">
+          <div class="property-copy"><p class="kicker">Apartamento · Vila Madalena</p><h3>Apartamento Calma</h3><p data-property-description>Planta compacta com canto de leitura e materiais naturais.</p><p class="property-spec">1 quarto · 65 m²</p><div><strong>R$ 790.000</strong><button class="action secondary" type="button" data-property-open aria-label="Ver detalhes de Apartamento Calma" data-enhanced>Ver detalhes ↗</button></div></div>
+        </article>
+      </div>
+      <section class="property-empty" data-property-empty hidden><h3>Nenhum imóvel com esses filtros.</h3><p>Experimente outro bairro ou um preço máximo maior.</p><button type="button" class="action secondary" data-property-reset>Limpar filtros</button></section>
+    </section>
+    <dialog class="niche-dialog property-dialog" aria-labelledby="property-title">
+      <div class="niche-dialog-head"><h2 id="property-title"></h2><button class="close" type="button" data-property-close aria-label="Fechar detalhes" autofocus>×</button></div>
+      <img src="../assets/linha-casa.webp" width="1100" height="733" alt="" data-detail-image>
+      <p class="kicker" data-detail-location></p><p data-detail-copy></p><p class="property-spec" data-detail-spec></p><strong data-detail-price></strong>
+    </dialog>
+  </main>
+  <footer class="case-footer">
+    <nav aria-label="Experiências do portfólio"><a href="./aura.html">AURA</a><a href="./relay.html">Relay</a><a href="./atlas.html">Atlas</a><a href="./loja.html">Objeto</a><a href="./restaurante.html">Brasa & Sal</a><a href="./imobiliaria.html" aria-current="page">Linha Casa</a></nav>
+    <a class="action primary" href="../#contato">Quero um projeto assim ↗</a>
+  </footer>
+</body>
+</html>
