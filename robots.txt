@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bllacerenza-a11y.github.io/studio-web-automation/sitemap.xml

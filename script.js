@@ -1,157 +1,133 @@
-(() => {
-  const year = document.querySelector("#year");
-  if (year) year.textContent = new Date().getFullYear();
+const hero = document.querySelector(".hero");
+const lab = document.querySelector(".lab");
+const chapters = [...lab.querySelectorAll("[data-chapter]")];
+const pickers = [...lab.querySelectorAll("[data-pick]")];
+const scenes = pickers.map(button => document.getElementById(button.getAttribute("aria-controls")));
+const desktop = matchMedia("(min-width: 901px)");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const lead = lab.querySelector("[data-lead]");
+const leadStatus = lab.querySelector("[data-lead-status]");
+const flow = lab.querySelector("[data-run]");
+const flowStatus = lab.querySelector("[data-flow-status]");
+const flowSteps = [...lab.querySelectorAll(".flow-steps li")];
+const filters = [...lab.querySelectorAll("[data-filter]")];
+const records = [...lab.querySelectorAll("#app-items li")];
+const incoming = lab.querySelector("[data-incoming]");
+const appStatus = lab.querySelector("[data-app-status]");
 
-  const menuButton = document.querySelector(".menu-button");
-  const mobileMenu = document.querySelector("#mobile-menu");
+let active = 0;
+let scheduled = false;
+let leadCreated = false;
+let leadRegistered = false;
+let filter = "todos";
 
-  if (menuButton && mobileMenu) {
-    const closeMenu = () => {
-      menuButton.setAttribute("aria-expanded", "false");
-      mobileMenu.hidden = true;
-      document.body.style.overflow = "";
+function setScene(index) {
+  active = index;
+  scenes.forEach((scene, position) => {
+    scene.hidden = position !== index;
+    pickers[position].setAttribute("aria-pressed", String(position === index));
+  });
+}
+
+function scrollScenesEnabled() {
+  return desktop.matches && !reduced.matches;
+}
+
+function selectScene(index) {
+  setScene(index);
+  if (scrollScenesEnabled()) {
+    chapters[index].scrollIntoView({ block: "center", behavior: "instant" });
+  }
+}
+
+function updateScroll() {
+  scheduled = false;
+  if (!reduced.matches && desktop.matches) {
+    const distance = Math.max(0, -hero.getBoundingClientRect().top);
+    hero.style.setProperty("--hero-offset", Math.min(distance * .16, 90) + "px");
+  } else {
+    hero.style.removeProperty("--hero-offset");
+  }
+
+  if (!scrollScenesEnabled()) return;
+  const center = innerHeight * .5;
+  const chapter = chapters.find(item => item.getBoundingClientRect().bottom > center);
+  const next = chapter ? Number(chapter.dataset.chapter) : chapters.length - 1;
+  if (next !== active && !scenes[active].contains(document.activeElement)) setScene(next);
+}
+
+function queueScroll() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(updateScroll);
+}
+
+pickers.forEach((button, index) => {
+  button.addEventListener("click", () => selectScene(index));
+  button.addEventListener("keydown", event => {
+    const destinations = {
+      ArrowLeft: (index + pickers.length - 1) % pickers.length,
+      ArrowRight: (index + 1) % pickers.length,
+      Home: 0,
+      End: pickers.length - 1
     };
+    const target = destinations[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    pickers[target].focus({ preventScroll: true });
+    selectScene(target);
+  });
+});
 
-    menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      mobileMenu.hidden = isOpen;
-      document.body.style.overflow = isOpen ? "" : "hidden";
-    });
+function renderRecords() {
+  let visible = 0;
+  records.forEach(record => {
+    const available = record !== incoming || leadRegistered;
+    record.hidden = !available || (filter !== "todos" && record.dataset.phase !== filter);
+    if (!record.hidden) visible += 1;
+  });
+  filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
+  appStatus.textContent = visible === 1 ? "1 oportunidade de exemplo." : visible + " oportunidades de exemplo.";
+}
 
-    mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
+lead.addEventListener("click", () => {
+  leadCreated = true;
+  lead.firstChild.textContent = "Pedido de exemplo criado ";
+  leadStatus.textContent = "Pedido de exemplo criado. Siga para Automação para processá-lo.";
+});
+
+flow.addEventListener("click", async () => {
+  flow.disabled = true;
+  flowStatus.textContent = "Executando fluxo de exemplo…";
+  flowSteps.forEach(step => {
+    step.removeAttribute("data-done");
+    step.querySelector(".flow-state").textContent = "Aguardando";
+  });
+
+  for (const step of flowSteps) {
+    if (!reduced.matches) await new Promise(resolve => setTimeout(resolve, 240));
+    step.dataset.done = "true";
+    step.querySelector(".flow-state").textContent = "Concluído";
   }
 
-  const form = document.querySelector("#contact-form");
-  if (form) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const status = form.querySelector(".form-status");
-      const required = [...form.querySelectorAll("[required]")];
-      const empty = required.find((field) => !field.value.trim());
+  leadRegistered ||= leadCreated;
+  renderRecords();
+  flowStatus.textContent = leadRegistered
+    ? "Oportunidade do laboratório registrada no painel."
+    : "Fluxo concluído com os dados de exemplo.";
+  flow.firstChild.textContent = "Executar novamente ";
+  flow.disabled = false;
+});
 
-      if (empty) {
-        status.textContent = "Preencha os campos para preparar a conversa.";
-        empty.focus();
-        return;
-      }
+filters.forEach(button => button.addEventListener("click", () => {
+  filter = button.dataset.filter;
+  renderRecords();
+}));
 
-      const name = form.elements.name.value.trim();
-      const contact = form.elements.contact.value.trim();
-      const brief = form.elements.brief.value.trim();
-      const message = `Olá! Meu nome é ${name}. Meu contato é ${contact}. Quero conversar sobre: ${brief}`;
-      navigator.clipboard?.writeText(message).catch(() => {});
-      status.textContent = "Mensagem preparada e copiada quando permitido pelo navegador. O envio não é automático.";
-    });
-  }
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced || typeof gsap === "undefined") return;
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const mm = gsap.matchMedia();
-
-  gsap.from(".hero-title .line > span", {
-    yPercent: 110,
-    duration: 1.15,
-    ease: "power4.out",
-    stagger: 0.12,
-    delay: 0.08
-  });
-
-  gsap.from(".hero .reveal-up", {
-    y: 28,
-    opacity: 0,
-    duration: 0.9,
-    ease: "power3.out",
-    stagger: 0.12,
-    delay: 0.42
-  });
-
-  gsap.from(".flow-stage", {
-    scale: 0.965,
-    opacity: 0,
-    duration: 1.15,
-    ease: "power3.out",
-    delay: 0.16
-  });
-
-  gsap.utils.toArray(".reveal-section").forEach((section) => {
-    gsap.from(section, {
-      y: 38,
-      opacity: 0,
-      duration: 0.9,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: section,
-        start: "top 82%",
-        once: true
-      }
-    });
-  });
-
-  mm.add("(min-width: 901px)", () => {
-    gsap.utils.toArray("[data-float]").forEach((node, index) => {
-      gsap.to(node, {
-        y: index % 2 ? -24 : 20,
-        x: index === 1 ? 10 : -8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".hero-object",
-          start: "top top",
-          end: "bottom top",
-          scrub: 1.2
-        }
-      });
-    });
-
-    gsap.to(".poster-window", {
-      yPercent: -8,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".project-commerce",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1
-      }
-    });
-
-    gsap.to(".ops-board", {
-      yPercent: -8,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".project-ops",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1
-      }
-    });
-  });
-
-  gsap.to(".orbit-dot", {
-    rotation: 360,
-    transformOrigin: "50% calc(50% + min(30vw, 400px))",
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".system-loop",
-      start: "top bottom",
-      end: "bottom top",
-      scrub: 1
-    }
-  });
-
-  document.querySelectorAll(".magnetic").forEach((button) => {
-    button.addEventListener("pointermove", (event) => {
-      const rect = button.getBoundingClientRect();
-      const x = event.clientX - rect.left - rect.width / 2;
-      const y = event.clientY - rect.top - rect.height / 2;
-      gsap.to(button, { x: x * 0.08, y: y * 0.12, duration: 0.3, ease: "power2.out" });
-    });
-    button.addEventListener("pointerleave", () => {
-      gsap.to(button, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, .45)" });
-    });
-  });
-})();
+lab.classList.add("lab-ready");
+setScene(0);
+renderRecords();
+addEventListener("scroll", queueScroll, { passive: true });
+addEventListener("resize", queueScroll);
+reduced.addEventListener("change", queueScroll);
+queueScroll();

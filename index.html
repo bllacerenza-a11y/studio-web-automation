@@ -3,431 +3,187 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio do Studio Web Automation: desenvolvimento web, automação de processos e soluções SaaS.">
-  <meta name="theme-color" content="#F1EFE7">
-  <title>Studio Web Automation — Web, automação & produto digital</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=mobile-layout-1">
+  <meta name="description" content="Studio Web Automation. Criamos sites de alto impacto, aplicações web, automações e produtos digitais sob medida.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#210c12">
+  <title>Studio Web Automation — Design, desenvolvimento e automação</title>
+  <link rel="canonical" href="https://bllacerenza-a11y.github.io/studio-web-automation/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Studio Web Automation">
+  <meta property="og:title" content="Studio Web Automation — Design que marca. Sistemas que movem.">
+  <meta property="og:description" content="Sites de alto impacto, aplicações web, automações e produtos digitais sob medida.">
+  <meta property="og:url" content="https://bllacerenza-a11y.github.io/studio-web-automation/">
+  <meta property="og:image" content="https://bllacerenza-a11y.github.io/studio-web-automation/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Escultura metálica entrelaçada sobre fundo vinho">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=atelier-1">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Studio Web Automation","url":"https://bllacerenza-a11y.github.io/studio-web-automation/","description":"Estúdio de desenvolvimento web, automação de processos e produtos digitais."}
+  </script>
+  <script src="./script.js?v=atelier-1" defer></script>
 </head>
-<body>
+<body id="topo">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-
-  <header class="topbar" data-nav>
-    <a class="brand" href="#top" aria-label="Voltar ao início">
-      <span class="brand-mark" aria-hidden="true">/</span>
-      <span class="brand-name">Studio Web Automation</span>
-      <span class="brand-note">Web · Automação · SaaS</span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Navegação principal">
-      <a href="#capacidades">Capacidades</a>
-      <a href="#conceitos">Conceitos</a>
-      <a href="#processo">Processo</a>
-    </nav>
-
-    <a class="nav-cta magnetic" href="#contato">
-      <span>Iniciar um projeto</span>
-      <span aria-hidden="true">↗</span>
-    </a>
-
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="sr-only">Abrir menu</span>
-      <span></span><span></span>
-    </button>
+  <header class="masthead">
+    <a class="brand" href="#topo" aria-label="Studio Web Automation, início"><img src="./assets/mark.svg" width="35" height="35" alt=""><span>Studio Web<br>Automation</span></a>
+    <nav aria-label="Navegação principal"><a href="#laboratorio">Laboratório</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a></nav>
+    <a class="header-cta" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu" hidden>
-    <nav aria-label="Navegação mobile">
-      <a href="#capacidades">Capacidades</a>
-      <a href="#conceitos">Conceitos</a>
-      <a href="#processo">Processo</a>
-      <a href="#contato">Iniciar um projeto ↗</a>
-    </nav>
-  </div>
-
-  <main id="conteudo">
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <div class="eyebrow reveal-up">
-          <span class="dot"></span>
-          <span>Web · automação · SaaS</span>
-        </div>
-
-        <h1 class="hero-title" aria-label="Web que trabalha.">
-          <span class="line"><span>WEB QUE</span></span>
-          <span class="line line-accent"><span>TRABALHA.</span></span>
-        </h1>
-
-        <div class="hero-bottom reveal-up">
-          <p>
-            Projetamos experiências digitais e fluxos automatizados para transformar
-            presença online em operação: sites, aplicações, n8n, agendamentos,
-            integrações e produtos SaaS.
-          </p>
-          <a class="text-link" href="#capacidades">
-            <span>Explorar capacidades</span>
-            <span class="circle-arrow" aria-hidden="true">↓</span>
-          </a>
+  <main id="conteudo" tabindex="-1">
+    <span id="top" class="anchor-alias" aria-hidden="true"></span>
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero-art">
+        <source media="(max-width: 700px)" srcset="./assets/sculpture-mobile.webp">
+        <img src="./assets/sculpture.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      </picture>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow hero-kicker"><span></span> Estúdio de design e tecnologia</p>
+        <h1 id="hero-title"><span>Design que marca.</span><span><em>Sistemas que movem.</em></span></h1>
+        <div class="hero-actions">
+          <p>Sites de alto impacto, aplicações sob medida e automações que conectam a sua operação.</p>
+          <a class="pill pill-light" href="#laboratorio">Explore o laboratório <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-
-      <div class="hero-object" aria-label="Visualização de um fluxo digital conectando interface, automação e operação">
-        <div class="flow-stage">
-          <div class="flow-meta">
-            <span>WORKFLOW / 001</span>
-            <span class="status"><i></i> live system</span>
-          </div>
-
-          <svg class="flow-lines" viewBox="0 0 800 800" role="img" aria-hidden="true">
-            <path class="route route-a" d="M95 190 C220 190 190 360 335 360 S485 505 640 505" />
-            <path class="route route-b" d="M120 620 C260 620 255 480 405 480 S520 235 690 235" />
-            <path class="route route-c" d="M335 360 C450 360 465 235 690 235" />
-          </svg>
-
-          <div class="node node-web" data-float="1">
-            <small>01 / FRONT</small>
-            <strong>Web</strong>
-            <span>site · landing · app</span>
-          </div>
-          <div class="node node-auto" data-float="2">
-            <small>02 / LOGIC</small>
-            <strong>Automação</strong>
-            <span>n8n · APIs · mensagens</span>
-          </div>
-          <div class="node node-data" data-float="3">
-            <small>03 / CORE</small>
-            <strong>Produto</strong>
-            <span>SaaS · painel · dados</span>
-          </div>
-
-          <div class="pulse pulse-one" aria-hidden="true"></div>
-          <div class="pulse pulse-two" aria-hidden="true"></div>
-
-          <div class="flow-caption">
-            <span>Uma interface boa chama atenção.</span>
-            <strong>Um sistema bom continua trabalhando depois do clique.</strong>
-          </div>
-        </div>
-      </div>
+      <div class="hero-footer"><span>Direção criativa & engenharia digital</span><a href="#laboratorio">Veja em ação <span aria-hidden="true">↓</span></a></div>
     </section>
 
-    <section class="ticker" aria-label="Áreas de atuação">
-      <div class="ticker-track">
-        <span>LANDING PAGES</span><i>✦</i>
-        <span>SITES COMERCIAIS</span><i>✦</i>
-        <span>APLICAÇÕES WEB</span><i>✦</i>
-        <span>N8N</span><i>✦</i>
-        <span>SAAS</span><i>✦</i>
-        <span>INTEGRAÇÕES</span><i>✦</i>
-        <span>AGENDAMENTOS</span><i>✦</i>
-        <span>LANDING PAGES</span><i>✦</i>
-        <span>SITES COMERCIAIS</span><i>✦</i>
-        <span>APLICAÇÕES WEB</span><i>✦</i>
-        <span>N8N</span><i>✦</i>
+    <section class="lab section-wrap" id="laboratorio" aria-labelledby="lab-title">
+      <span id="conceitos" class="anchor-alias" aria-hidden="true"></span>
+      <div class="section-intro">
+        <div><p class="eyebrow">Laboratório do estúdio</p><h2 id="lab-title">A experiência é<br><em>só o começo.</em></h2></div>
+        <p>Explore um estudo interativo. Da primeira visita ao painel da equipe, acompanhe o que acontece quando design, automação e produto trabalham juntos.</p>
       </div>
-    </section>
-
-    <section class="manifesto reveal-section">
-      <p class="section-index">01 / POSICIONAMENTO</p>
-      <h2>
-        NÃO ENTREGAMOS<br>
-        <span>PÁGINAS SOLTAS.</span><br>
-        CONECTAMOS A<br>
-        EXPERIÊNCIA À<br>
-        OPERAÇÃO.
-      </h2>
-      <p class="manifesto-note">
-        O design abre a conversa. A automação reduz o trabalho manual.
-        A aplicação organiza o que acontece depois.
-      </p>
-    </section>
-
-    <section class="capabilities" id="capacidades">
-      <aside class="capabilities-intro">
-        <p class="section-index">02 / CAPACIDADES</p>
-        <h2>Do primeiro pixel ao último gatilho.</h2>
-        <p>
-          A mesma visão acompanha interface, lógica e fluxo. Isso evita o clássico
-          site bonito que termina onde a operação começa.
-        </p>
-      </aside>
-
-      <div class="capability-list">
-        <article class="capability-row reveal-section">
-          <div class="cap-number">01</div>
-          <div class="cap-copy">
-            <h3>Websites com direção.</h3>
-            <p>Landing pages, sites institucionais e comerciais com hierarquia, performance e linguagem própria.</p>
+      <div class="lab-layout">
+        <div class="lab-console">
+          <div class="scene-picker" role="group" aria-label="Etapas do estudo">
+            <button type="button" data-pick="0" aria-controls="scene-web" aria-pressed="true">01 <span>Web</span></button>
+            <button type="button" data-pick="1" aria-controls="scene-flow" aria-pressed="false">02 <span>Automação</span></button>
+            <button type="button" data-pick="2" aria-controls="scene-app" aria-pressed="false">03 <span>Produto</span></button>
           </div>
-          <div class="cap-visual visual-browser" aria-hidden="true">
-            <div class="browser-bar"><span></span><span></span><span></span></div>
-            <div class="browser-title">mais presença.<br><b>menos template.</b></div>
-            <div class="browser-line"></div>
-            <div class="browser-dot"></div>
-          </div>
-        </article>
-
-        <article class="capability-row reveal-section">
-          <div class="cap-number">02</div>
-          <div class="cap-copy">
-            <h3>Aplicações web.</h3>
-            <p>Painéis, sistemas internos, experiências autenticadas e produtos digitais com fluxos claros.</p>
-          </div>
-          <div class="cap-visual visual-console" aria-hidden="true">
-            <div class="console-label">APP / STATE</div>
-            <div class="console-meter"><span></span></div>
-            <div class="console-grid">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-        </article>
-
-        <article class="capability-row reveal-section">
-          <div class="cap-number">03</div>
-          <div class="cap-copy">
-            <h3>Automações n8n.</h3>
-            <p>Agendamentos, mensagens, integrações, captura de leads e rotinas que deixam de depender de tarefas repetitivas.</p>
-          </div>
-          <div class="cap-visual visual-automation" aria-hidden="true">
-            <div class="mini-node n1">form</div>
-            <div class="mini-link l1"></div>
-            <div class="mini-node n2">n8n</div>
-            <div class="mini-link l2"></div>
-            <div class="mini-node n3">crm</div>
-            <div class="mini-node n4">msg</div>
-          </div>
-        </article>
-
-        <article class="capability-row reveal-section">
-          <div class="cap-number">04</div>
-          <div class="cap-copy">
-            <h3>SaaS & produtos.</h3>
-            <p>Do conceito funcional ao MVP: experiência, interface e estrutura para produtos que precisam crescer com consistência.</p>
-          </div>
-          <div class="cap-visual visual-saas" aria-hidden="true">
-            <span class="saas-tag">PRODUCT / BETA</span>
-            <div class="saas-ring"></div>
-            <div class="saas-ring ring-2"></div>
-            <b>∞</b>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="concepts" id="conceitos">
-      <div class="concepts-head reveal-section">
-        <div>
-          <p class="section-index">03 / DEMONSTRAÇÕES</p>
-          <h2>Três problemas.<br>Três sistemas.</h2>
-        </div>
-        <p>
-          Estudos conceituais para mostrar como a abordagem pode se adaptar a contextos
-          diferentes. Não representam clientes, métricas ou resultados reais.
-        </p>
-      </div>
-
-      <article class="project project-barber reveal-section">
-        <div class="project-topline">
-          <span>CONCEITO 01</span>
-          <span>SERVIÇOS LOCAIS</span>
-        </div>
-        <div class="project-content">
-          <div class="project-copy">
-            <h3>Agenda que<br>não dorme.</h3>
-            <p>
-              Jornada de agendamento para barbearias com confirmação,
-              lembrete e pós-atendimento automatizados.
-            </p>
-            <ul>
-              <li>Web booking</li>
-              <li>n8n workflow</li>
-              <li>mensageria</li>
-            </ul>
-          </div>
-          <div class="barber-ui" aria-hidden="true">
-            <div class="phone-shell">
-              <div class="phone-top">agenda / hoje <span>•••</span></div>
-              <div class="appointment active"><b>09:30</b><span>Corte</span><i>confirmado</i></div>
-              <div class="appointment"><b>11:00</b><span>Barba</span><i>lembrete</i></div>
-              <div class="appointment"><b>14:30</b><span>Corte + barba</span><i>pendente</i></div>
-              <div class="appointment"><b>17:00</b><span>Corte</span><i>novo</i></div>
-              <div class="phone-footer">AUTO / ON</div>
-            </div>
-            <div class="message-chip chip-a">lembrete enviado ✓</div>
-            <div class="message-chip chip-b">agenda atualizada ✓</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="project project-commerce reveal-section">
-        <div class="project-topline">
-          <span>CONCEITO 02</span>
-          <span>COMÉRCIO</span>
-        </div>
-        <div class="project-content">
-          <div class="commerce-poster">
-            <span class="poster-kicker">NEW / DIGITAL FRONT</span>
-            <div class="poster-word">PRESENÇA</div>
-            <div class="poster-window">
-              <div></div><div></div><div></div>
-            </div>
-            <span class="poster-caption">site → lead → atendimento</span>
-          </div>
-          <div class="project-copy">
-            <h3>Da vitrine<br>ao contato.</h3>
-            <p>
-              Site comercial pensado para apresentar a oferta com clareza
-              e encaminhar oportunidades para um fluxo de atendimento.
-            </p>
-            <ul>
-              <li>direção visual</li>
-              <li>landing / institucional</li>
-              <li>captura de leads</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <article class="project project-ops reveal-section">
-        <div class="project-topline">
-          <span>CONCEITO 03</span>
-          <span>OPERAÇÃO</span>
-        </div>
-        <div class="project-content">
-          <div class="project-copy">
-            <h3>Menos abas.<br>Mais fluxo.</h3>
-            <p>
-              Painel operacional para centralizar tarefas, estados e automações
-              que normalmente ficam espalhados entre ferramentas.
-            </p>
-            <ul>
-              <li>web app</li>
-              <li>integrações</li>
-              <li>dashboard operacional</li>
-            </ul>
-          </div>
-          <div class="ops-board" aria-hidden="true">
-            <div class="ops-sidebar">
-              <span class="ops-logo">/</span>
-              <i></i><i></i><i></i><i></i>
-            </div>
-            <div class="ops-main">
-              <div class="ops-head">operation / live <span>●</span></div>
-              <div class="ops-chart">
-                <span style="height:28%"></span>
-                <span style="height:52%"></span>
-                <span style="height:40%"></span>
-                <span style="height:78%"></span>
-                <span style="height:66%"></span>
-                <span style="height:92%"></span>
-                <span style="height:70%"></span>
+          <div class="scenes">
+            <section class="scene scene-web" id="scene-web" aria-labelledby="web-title">
+              <div class="scene-bar"><span>01 / Vitrine digital</span><span>Estudo AURA</span></div>
+              <div class="aura">
+                <div class="aura-art" aria-hidden="true"></div>
+                <div class="aura-copy">
+                  <p class="eyebrow">Aura / Design de interiores</p>
+                  <h3 id="web-title">Espaços que<br><em>ficam na memória.</em></h3>
+                  <p>Interiores desenhados para o seu jeito de viver.</p>
+                  <button type="button" class="scene-action web-action" data-lead>Simular pedido de orçamento <span aria-hidden="true">↗</span></button>
+                </div>
               </div>
-              <div class="ops-log"><span>trigger_01</span><i>done</i></div>
-              <div class="ops-log"><span>message_queue</span><i>running</i></div>
-              <div class="ops-log"><span>sync_contacts</span><i>done</i></div>
-            </div>
+              <p class="scene-status" role="status" data-lead-status>Veja como uma visita vira oportunidade.</p>
+            </section>
+            <section class="scene scene-flow" id="scene-flow" aria-labelledby="flow-title">
+              <div class="scene-bar"><span>02 / Fluxo automatizado</span><span>Integração n8n</span></div>
+              <div class="flow">
+                <h3 id="flow-title">Do pedido ao CRM.</h3>
+                <p>Execute um fluxo de exemplo para acompanhar cada etapa.</p>
+                <ol class="flow-steps">
+                  <li><span class="flow-icon" aria-hidden="true">↳</span><span><strong>Receber pedido</strong><small>Formulário da vitrine</small></span><span class="flow-state">Aguardando</span></li>
+                  <li><span class="flow-icon" aria-hidden="true">◇</span><span><strong>Organizar informações</strong><small>Nome e interesse do contato</small></span><span class="flow-state">Aguardando</span></li>
+                  <li><span class="flow-icon" aria-hidden="true">↗</span><span><strong>Registrar oportunidade</strong><small>CRM e painel da equipe</small></span><span class="flow-state">Aguardando</span></li>
+                </ol>
+                <button type="button" class="scene-action" data-run>Executar fluxo <span aria-hidden="true">→</span></button>
+              </div>
+              <p class="scene-status" role="status" data-flow-status>Pronto para começar.</p>
+            </section>
+            <section class="scene scene-app" id="scene-app" aria-labelledby="app-title">
+              <div class="scene-bar"><span>03 / Painel de oportunidades</span><span>Operação AURA</span></div>
+              <div class="app">
+                <h3 id="app-title">Caixa de entrada.</h3>
+                <p>Filtre os contatos e encontre o próximo atendimento.</p>
+                <div class="app-filters" role="group" aria-label="Filtrar oportunidades">
+                  <button type="button" data-filter="todos" aria-pressed="true" aria-controls="app-items">Todos</button>
+                  <button type="button" data-filter="novo" aria-pressed="false" aria-controls="app-items">Novos</button>
+                  <button type="button" data-filter="andamento" aria-pressed="false" aria-controls="app-items">Em atendimento</button>
+                </div>
+                <ul id="app-items" class="app-list">
+                  <li data-phase="novo"><span><strong>Apartamento Jardins</strong><small>Projeto residencial</small></span><b>Novo</b></li>
+                  <li data-phase="andamento"><span><strong>Casa Higienópolis</strong><small>Reforma de interiores</small></span><b>Em atendimento</b></li>
+                  <li data-phase="andamento"><span><strong>Loft Pinheiros</strong><small>Consultoria de design</small></span><b>Em atendimento</b></li>
+                  <li data-phase="novo" data-incoming hidden><span><strong>Residência AURA</strong><small>Oportunidade do laboratório</small></span><b>Novo</b></li>
+                </ul>
+              </div>
+              <p class="scene-status" role="status" data-app-status>3 oportunidades de exemplo.</p>
+            </section>
           </div>
         </div>
-      </article>
-    </section>
-
-    <section class="system-loop reveal-section">
-      <p class="section-index">04 / A IDEIA CENTRAL</p>
-      <div class="loop-copy">
-        <span>INTERFACE</span>
-        <b>→</b>
-        <span>AÇÃO</span>
-        <b>→</b>
-        <span>AUTOMAÇÃO</span>
-        <b>→</b>
-        <span>OPERAÇÃO</span>
-        <b>→</b>
-        <span>RETORNO</span>
-      </div>
-      <div class="loop-orbit" aria-hidden="true">
-        <span class="orbit-dot"></span>
+        <div class="lab-chapters">
+          <article class="chapter" data-chapter="0"><span class="eyebrow">01 / Sites & experiências</span><h3>Da visita ao<br><em>primeiro clique.</em></h3><p>Uma vitrine com identidade própria apresenta a oferta e convida o visitante a pedir um orçamento. Faça esse primeiro movimento no estudo AURA.</p></article>
+          <article class="chapter" data-chapter="1"><span class="eyebrow">02 / Automações & APIs</span><h3>Do clique ao<br><em>fluxo certo.</em></h3><p>O pedido aciona uma sequência que organiza o contato e cria uma oportunidade. Execute a sequência e veja cada etapa mudar de estado.</p></article>
+          <article class="chapter" data-chapter="2"><span class="eyebrow">03 / Aplicações & SaaS</span><h3>Do fluxo à<br><em>visão completa.</em></h3><p>O painel transforma eventos em uma fila de atendimento. Use os filtros e encontre a oportunidade que você acabou de criar.</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="process" id="processo">
-      <div class="process-head">
-        <p class="section-index">05 / PROCESSO</p>
-        <h2>Clareza antes de código.</h2>
+    <section class="services" id="servicos">
+      <span id="capacidades" class="anchor-alias" aria-hidden="true"></span>
+      <div class="section-wrap">
+        <div class="section-intro">
+          <div><p class="eyebrow">O que construímos</p><h2>Da marca<br><em>à operação.</em></h2></div>
+          <p>Você pode começar pela vitrine, por um gargalo interno ou por um produto novo. Projetamos cada parte para funcionar com o que o seu negócio já usa.</p>
+        </div>
+        <div class="service-grid">
+          <article><span class="service-icon" aria-hidden="true">✳</span><h3>Sites & experiências</h3><p>Sites institucionais, páginas de campanha e portfólios com direção de arte, animações e caminhos claros para conversão.</p><small>Sites institucionais · Landing pages</small></article>
+          <article><span class="service-icon" aria-hidden="true">⌘</span><h3>Aplicações web</h3><p>Painéis, portais e ferramentas internas para visualizar dados, acompanhar tarefas e simplificar o trabalho da equipe.</p><small>Dashboards · Portais · Ferramentas internas</small></article>
+          <article><span class="service-icon" aria-hidden="true">↝</span><h3>Automação & integrações</h3><p>Fluxos em n8n para conectar ferramentas, encaminhar contatos e automatizar confirmações e rotinas recorrentes.</p><small>n8n · APIs · CRM</small></article>
+          <article><span class="service-icon" aria-hidden="true">◇</span><h3>Produtos digitais & SaaS</h3><p>Da primeira versão funcional a jornadas de assinatura, onboarding e áreas de usuário.</p><small>MVP · Interfaces de produto · SaaS</small></article>
+        </div>
       </div>
+    </section>
 
-      <div class="process-track">
-        <article>
-          <span>01</span>
-          <h3>Entender</h3>
-          <p>Negócio, público, fluxo atual, gargalos e o que realmente precisa acontecer depois do clique.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Projetar</h3>
-          <p>Arquitetura, direção visual, protótipo e lógica da experiência antes de aprofundar a implementação.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>Construir</h3>
-          <p>Frontend, integrações, automações e estados reais da jornada, sem tratar a interface como uma peça isolada.</p>
-        </article>
-        <article>
-          <span>04</span>
-          <h3>Refinar</h3>
-          <p>Responsividade, acessibilidade, performance percebida, microinterações e ajustes de operação.</p>
-        </article>
+    <section class="projects section-wrap" id="projetos">
+      <div class="section-intro">
+        <div><p class="eyebrow">Código no GitHub</p><h2>Projetos <em>públicos.</em></h2></div>
+        <p>Explore dois projetos acadêmicos de Bruno Bastos para ver como interfaces, dados e serviços se conectam no código.</p>
       </div>
+      <div class="project-links">
+        <a href="https://github.com/bllacerenza-a11y/GS_AETHER_EDGE">
+          <span class="eyebrow">IoT · Python · FastAPI</span>
+          <h3>AETHER</h3>
+          <p>Projeto em equipe que conecta sensores, armazenamento e uma API para monitorar riscos climáticos.</p>
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/bllacerenza-a11y/CP3-Portfolio">
+          <span class="eyebrow">React · TypeScript · API</span>
+          <h3>Portfólio CP3</h3>
+          <p>Aplicação individual com interface em React, backend e integração com a API do GitHub.</p>
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="process section-wrap" id="processo">
+      <div class="section-intro"><div><p class="eyebrow">Como trabalhamos</p><h2>Da intenção<br><em>à entrega.</em></h2></div></div>
+      <ol class="process-list">
+        <li><span>01</span><h3>Entender</h3><p>Mapeamos público, objetivos e o que precisa acontecer depois do clique.</p></li>
+        <li><span>02</span><h3>Projetar</h3><p>Definimos a direção visual, as jornadas e a lógica das integrações.</p></li>
+        <li><span>03</span><h3>Construir</h3><p>Desenvolvemos interfaces e fluxos, com validação em situações de uso.</p></li>
+        <li><span>04</span><h3>Refinar</h3><p>Ajustamos responsividade, acessibilidade e desempenho antes da publicação.</p></li>
+      </ol>
     </section>
 
     <section class="contact" id="contato">
-      <div class="contact-copy">
-        <p class="section-index">06 / CONTATO</p>
-        <h2>Tem uma operação<br>pedindo fluxo?</h2>
-        <p>
-          Conte o que hoje acontece no manual, o que precisa vender melhor
-          ou qual produto digital você quer colocar de pé.
-        </p>
+      <div class="section-wrap contact-content">
+        <p class="eyebrow">Novos projetos</p>
+        <h2>O que podemos<br><em>criar juntos?</em></h2>
+        <p>Conte o que você quer lançar, vender ou automatizar.</p>
+        <a class="pill pill-light" href="https://www.linkedin.com/in/bruno-bastos-14a91b3b3/">Fale com Bruno no LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
-
-      <form class="contact-form" id="contact-form" novalidate>
-        <label>
-          <span>Seu nome</span>
-          <input type="text" name="name" autocomplete="name" required placeholder="Como podemos te chamar?">
-        </label>
-        <label>
-          <span>Contato</span>
-          <input type="text" name="contact" required placeholder="WhatsApp ou e-mail">
-        </label>
-        <label>
-          <span>O que você precisa?</span>
-          <textarea name="brief" rows="3" required placeholder="Site, automação, SaaS, integração..."></textarea>
-        </label>
-        <button class="submit-button magnetic" type="submit">
-          <span>Preparar conversa</span>
-          <span aria-hidden="true">↗</span>
-        </button>
-        <p class="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">A mensagem é preparada no navegador e copiada para a área de transferência; o envio não é automático.</p>
-      </form>
     </section>
   </main>
-
-  <footer>
-    <div class="footer-mark">
-      <span>/</span>
-      <strong>Studio Web Automation</strong>
-    </div>
-    <div class="footer-copy">
-      <p>Aplicações web · automações · SaaS</p>
-      <p>© <span id="year"></span> — Studio Web Automation</p>
-    </div>
-    <a href="#top" class="back-top">Voltar ao topo ↑</a>
+  <footer class="footer">
+    <a class="brand" href="#topo" aria-label="Studio Web Automation, início"><img src="./assets/mark.svg" width="30" height="30" alt=""><span>Studio Web<br>Automation</span></a>
+    <p>Design, desenvolvimento e automação.</p>
+    <a href="https://github.com/bllacerenza-a11y/studio-web-automation">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="./script.js"></script>
 </body>
 </html>
