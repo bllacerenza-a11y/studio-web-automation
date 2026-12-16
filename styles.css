@@ -179,20 +179,46 @@ h1 em,h2 em,h3 em{font-family:Georgia,serif;font-weight:400}
   .process-list h3{font-size:1.35rem}
 }
 
-.projects{padding-block:clamp(60px,8vw,120px) 0}
-.projects .section-intro{margin-bottom:clamp(27px,4vw,48px)}
-.project-links{border-top:1px solid var(--rule)}
-.project-links a{display:grid;grid-template-columns:minmax(138px,.65fr) minmax(140px,.75fr) minmax(200px,1.1fr) auto;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid var(--rule)}
-.project-links a:hover .project-arrow{background:var(--wine);color:var(--cream)}
-.project-links .eyebrow{color:#752d43}
-.project-links h3{font-family:var(--serif);font-size:clamp(1.45rem,2.55vw,2.9rem);letter-spacing:-.045em}
-.project-links p{max-width:390px;color:var(--muted);font-size:.85rem;line-height:1.65}
-.project-arrow{display:grid;place-items:center;border:1px solid #9c6d77;border-radius:50%;width:46px;height:46px;font-size:1.3rem;transition:background .2s,color .2s}
+
+.projects{padding-block:clamp(62px,8vw,116px) 0}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.7vw,28px)}
+.project-card a{display:block;height:100%;overflow:hidden;border:1px solid var(--rule);background:#fff8ef;transition:border-color .22s}
+.project-card a:hover{border-color:#9c6d77}
+.project-card img{width:100%;height:auto;aspect-ratio:1.74;object-fit:cover;background:#331724}
+.project-card-copy{position:relative;padding:clamp(14px,1.9vw,28px);padding-right:clamp(57px,5vw,76px)}
+.project-card-copy .eyebrow,.work-detail .eyebrow{color:#752d43}
+.project-card h3{margin-top:8px;font-family:var(--serif);font-size:clamp(1.32rem,2.1vw,2.5rem);letter-spacing:-.045em;line-height:1.17}
+.project-arrow{position:absolute;right:12px;bottom:15px;display:grid;place-items:center;border:1px solid #9c6d77;border-radius:50%;width:40px;height:40px;font-size:1.22rem;transition:background .2s,color .2s}
+.project-card a:hover .project-arrow{background:var(--wine);color:var(--cream)}
 .anchor-alias{display:block;height:0}
+.work-dialog{width:min(690px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid #8c5968;color:var(--ink);background:var(--cream);box-shadow:0 20px 80px #19090e80}
+.work-dialog::backdrop{background:#17080bd9}
+.work-dialog form{position:absolute;right:10px;top:10px;z-index:1}
+.close-work{width:46px;height:46px;border-radius:50%;border:1px solid #9c6d77;background:#fff5ed;color:var(--ink);font-size:1.8rem;line-height:1}
+.close-work:hover{background:#f4cbcf}
+.work-detail-image{width:100%;height:auto;max-height:240px;object-fit:cover}
+.work-detail{padding:clamp(18px,4vw,35px)}
+.work-detail h2{font-family:var(--serif);font-size:clamp(1.6rem,4vw,3rem);letter-spacing:-.055em;margin:9px 0}
+.work-detail p:not(.eyebrow),.work-detail li{color:var(--muted);line-height:1.55;font-size:.92rem}
+.work-detail ul{padding-left:20px;margin:13px 0 17px}
+.work-actions,.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 21px}
+.work-actions .pill{background:var(--wine);color:var(--cream)}
+.work-actions .pill:hover{background:#683249}
+.work-actions .pill span{background:var(--cream);color:var(--wine)}
+.work-similar,.contact-email{display:inline-flex;align-items:center;min-height:44px;gap:10px;font-size:.85rem;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.work-similar:hover{color:#752d43}
+.contact-actions{justify-content:center}
+.contact-email:hover{color:#f2a9b4}
+.scope-picker{display:none;justify-content:center;flex-wrap:wrap;gap:7px;margin:4px auto 21px}
+.lab-ready~.contact .scope-picker{display:flex}
+.scope-picker button{min-height:44px;border:1px solid #d597a691;border-radius:100px;padding:5px 12px;background:transparent;color:var(--cream);font-size:.73rem;font-weight:800}
+.scope-picker button:hover{background:#6a2e42}
+.scope-picker button[aria-pressed=true]{background:#f2c7d0;color:#29171a}
 @media(max-width:700px){
-  .project-links a{grid-template-columns:minmax(0,1fr) auto;gap:7px 13px}
-  .project-links a>p{grid-row:3}
-  .project-arrow{grid-column:2;grid-row:1 / 4}
+  .project-grid{grid-template-columns:1fr}
+  .project-card img{aspect-ratio:2}
+  .project-arrow{right:14px}
+  .work-detail-image{max-height:180px}
 }
 
 @media(prefers-reduced-motion:reduce){

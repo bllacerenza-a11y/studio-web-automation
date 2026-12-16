@@ -20,18 +20,18 @@
   <meta property="og:image:alt" content="Escultura metálica entrelaçada sobre fundo vinho">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=atelier-1">
+  <link rel="stylesheet" href="./styles.css?v=studio-2">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Studio Web Automation","url":"https://bllacerenza-a11y.github.io/studio-web-automation/","description":"Estúdio de desenvolvimento web, automação de processos e produtos digitais."}
   </script>
-  <script src="./script.js?v=atelier-1" defer></script>
+  <script src="./script.js?v=studio-2" defer></script>
 </head>
 <body id="topo">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="masthead">
     <a class="brand" href="#topo" aria-label="Studio Web Automation, início"><img src="./assets/mark.svg" width="35" height="35" alt=""><span>Studio Web<br>Automation</span></a>
-    <nav aria-label="Navegação principal"><a href="#laboratorio">Laboratório</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a></nav>
-    <a class="header-cta" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Navegação principal"><a href="#projetos">Portfólio</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a></nav>
+    <a class="header-cta" href="#contato">Pedir orçamento <span aria-hidden="true">↗</span></a>
   </header>
 
   <main id="conteudo" tabindex="-1">
@@ -47,10 +47,37 @@
         <h1 id="hero-title"><span>Design que marca.</span><span><em>Sistemas que movem.</em></span></h1>
         <div class="hero-actions">
           <p>Sites de alto impacto, aplicações sob medida e automações que conectam a sua operação.</p>
-          <a class="pill pill-light" href="#laboratorio">Explore o laboratório <span aria-hidden="true">↓</span></a>
+          <a class="pill pill-light" href="#projetos">Explorar portfólio <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-footer"><span>Direção criativa & engenharia digital</span><a href="#laboratorio">Veja em ação <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="projects section-wrap" id="projetos" aria-labelledby="work-title">
+      <div class="section-intro">
+        <div><p class="eyebrow">Portfólio do estúdio</p><h2 id="work-title">Soluções <em>em ação.</em></h2></div>
+        <p>Explore três aplicações do nosso trabalho. Veja como uma marca ganha presença, como um pedido vira atendimento e como a equipe acompanha tudo num só lugar.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <a href="#scene-web" data-work="0">
+            <img src="./assets/work-web.webp" width="720" height="338" alt="" loading="lazy">
+            <div class="project-card-copy"><p class="eyebrow">Sites & experiências</p><h3>Vitrine que gera pedidos.</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article class="project-card">
+          <a href="#scene-flow" data-work="1">
+            <img src="./assets/work-flow.webp" width="720" height="338" alt="" loading="lazy">
+            <div class="project-card-copy"><p class="eyebrow">Automações & integrações</p><h3>Do pedido ao CRM.</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article class="project-card">
+          <a href="#scene-app" data-work="2">
+            <img src="./assets/work-app.webp" width="720" height="338" alt="" loading="lazy">
+            <div class="project-card-copy"><p class="eyebrow">Aplicações & SaaS</p><h3>Uma operação à vista.</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+      </div>
     </section>
 
     <section class="lab section-wrap" id="laboratorio" aria-labelledby="lab-title">
@@ -139,27 +166,6 @@
       </div>
     </section>
 
-    <section class="projects section-wrap" id="projetos">
-      <div class="section-intro">
-        <div><p class="eyebrow">Código no GitHub</p><h2>Projetos <em>públicos.</em></h2></div>
-        <p>Explore dois projetos acadêmicos de Bruno Bastos para ver como interfaces, dados e serviços se conectam no código.</p>
-      </div>
-      <div class="project-links">
-        <a href="https://github.com/bllacerenza-a11y/GS_AETHER_EDGE">
-          <span class="eyebrow">IoT · Python · FastAPI</span>
-          <h3>AETHER</h3>
-          <p>Projeto em equipe que conecta sensores, armazenamento e uma API para monitorar riscos climáticos.</p>
-          <span class="project-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="https://github.com/bllacerenza-a11y/CP3-Portfolio">
-          <span class="eyebrow">React · TypeScript · API</span>
-          <h3>Portfólio CP3</h3>
-          <p>Aplicação individual com interface em React, backend e integração com a API do GitHub.</p>
-          <span class="project-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
-
     <section class="process section-wrap" id="processo">
       <div class="section-intro"><div><p class="eyebrow">Como trabalhamos</p><h2>Da intenção<br><em>à entrega.</em></h2></div></div>
       <ol class="process-list">
@@ -172,17 +178,40 @@
 
     <section class="contact" id="contato">
       <div class="section-wrap contact-content">
-        <p class="eyebrow">Novos projetos</p>
-        <h2>O que podemos<br><em>criar juntos?</em></h2>
-        <p>Conte o que você quer lançar, vender ou automatizar.</p>
-        <a class="pill pill-light" href="https://www.linkedin.com/in/bruno-bastos-14a91b3b3/">Fale com Bruno no LinkedIn <span aria-hidden="true">↗</span></a>
+        <p class="eyebrow">Orçamentos & projetos</p>
+        <h2>Vamos tirar<br><em>sua ideia do papel?</em></h2>
+        <p>Conte ao estúdio o que você quer lançar, vender ou automatizar.</p>
+        <div class="scope-picker" role="group" aria-label="Tipo de projeto">
+          <button type="button" data-scope="Sites e experiências" aria-pressed="false">Site</button>
+          <button type="button" data-scope="Aplicações web" aria-pressed="false">Aplicação web</button>
+          <button type="button" data-scope="Automações e integrações" aria-pressed="false">Automação</button>
+          <button type="button" data-scope="Produtos digitais e SaaS" aria-pressed="false">Produto digital / SaaS</button>
+        </div>
+        <div class="contact-actions">
+          <a class="pill pill-light" href="https://wa.me/5511986003835" data-contact-whatsapp>Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="contact-email" href="mailto:worksolution5819@gmail.com" data-contact-email>Enviar e-mail <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   </main>
+  <dialog class="work-dialog" aria-labelledby="work-detail-title">
+    <form method="dialog"><button class="close-work" type="submit" aria-label="Fechar detalhes" autofocus>×</button></form>
+    <img class="work-detail-image" src="./assets/work-web.webp" width="720" height="338" alt="" loading="lazy">
+    <div class="work-detail">
+      <p class="eyebrow" data-work-category></p>
+      <h2 id="work-detail-title"></h2>
+      <p data-work-description></p>
+      <ul data-work-deliverables></ul>
+      <div class="work-actions">
+        <a class="pill pill-light" href="#laboratorio" data-work-demo>Experimentar a solução <span aria-hidden="true">↓</span></a>
+        <a class="work-similar" href="#contato" data-work-contact>Quero um projeto assim <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="footer">
     <a class="brand" href="#topo" aria-label="Studio Web Automation, início"><img src="./assets/mark.svg" width="30" height="30" alt=""><span>Studio Web<br>Automation</span></a>
     <p>Design, desenvolvimento e automação.</p>
-    <a href="https://github.com/bllacerenza-a11y/studio-web-automation">GitHub <span aria-hidden="true">↗</span></a>
     <a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a>
   </footer>
 </body>

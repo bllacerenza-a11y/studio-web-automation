@@ -131,3 +131,84 @@ addEventListener("scroll", queueScroll, { passive: true });
 addEventListener("resize", queueScroll);
 reduced.addEventListener("change", queueScroll);
 queueScroll();
+
+
+const workItems = [
+  {
+    description: "Uma presença digital para transformar interesse em pedidos de orçamento, com direção de arte e uma jornada pensada para celular.",
+    deliverables: ["Direção de arte e interface responsiva", "Páginas de apresentação com CTA comercial", "Captação integrada ao atendimento"],
+    scope: "Sites e experiências"
+  },
+  {
+    description: "Um fluxo para receber pedidos, organizar os dados e encaminhar oportunidades às ferramentas que a equipe já usa.",
+    deliverables: ["Mapeamento de gatilhos e tarefas repetitivas", "Integrações com n8n, formulários e CRM", "Registro e acompanhamento dos eventos"],
+    scope: "Automações e integrações"
+  },
+  {
+    description: "Uma aplicação sob medida para reunir oportunidades, filtrar atendimentos e dar visibilidade ao trabalho da equipe.",
+    deliverables: ["Painéis e fluxos internos de trabalho", "Estados, filtros e visualização de registros", "Estrutura para portais, MVPs e produtos SaaS"],
+    scope: "Aplicações web"
+  }
+];
+
+const workDialog = document.querySelector(".work-dialog");
+const workLinks = [...document.querySelectorAll("[data-work]")];
+const workDemo = workDialog.querySelector("[data-work-demo]");
+const workContact = workDialog.querySelector("[data-work-contact]");
+const scopeButtons = [...document.querySelectorAll("[data-scope]")];
+const whatsapp = document.querySelector("[data-contact-whatsapp]");
+const email = document.querySelector("[data-contact-email]");
+const whatsappUrl = whatsapp.href;
+const emailUrl = email.href;
+let currentWork = 0;
+let chosenScope = "";
+
+function setScope(scope) {
+  chosenScope = scope;
+  scopeButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.scope === scope)));
+  const subject = scope ? "Orçamento | " + scope : "Orçamento | Studio Web Automation";
+  const intro = scope
+    ? "Olá, Studio Web Automation! Gostaria de conversar sobre um projeto de " + scope.toLocaleLowerCase("pt-BR") + "."
+    : "Olá, Studio Web Automation! Gostaria de conversar sobre um projeto.";
+  whatsapp.href = whatsappUrl + "?text=" + encodeURIComponent(intro);
+  email.href = emailUrl + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(intro);
+}
+
+scopeButtons.forEach(button => button.addEventListener("click", () => {
+  setScope(chosenScope === button.dataset.scope ? "" : button.dataset.scope);
+}));
+
+if (typeof workDialog.showModal === "function") {
+  workLinks.forEach((link, index) => link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    currentWork = index;
+    const work = workItems[index];
+    const image = workDialog.querySelector(".work-detail-image");
+    image.src = link.querySelector("img").src;
+    workDialog.querySelector("[data-work-category]").textContent = link.querySelector(".eyebrow").textContent;
+    workDialog.querySelector("h2").textContent = link.querySelector("h3").textContent;
+    workDialog.querySelector("[data-work-description]").textContent = work.description;
+    workDialog.querySelector("[data-work-deliverables]").replaceChildren(...work.deliverables.map(text => {
+      const item = document.createElement("li");
+      item.textContent = text;
+      return item;
+    }));
+    workDialog.showModal();
+  }));
+
+  workDemo.addEventListener("click", event => {
+    event.preventDefault();
+    workDialog.close();
+    selectScene(currentWork);
+    if (!scrollScenesEnabled()) lab.querySelector(".lab-console").scrollIntoView({ block: "start" });
+    pickers[currentWork].focus({ preventScroll: true });
+  });
+
+  workContact.addEventListener("click", () => {
+    workDialog.close();
+    setScope(workItems[currentWork].scope);
+    whatsapp.focus({ preventScroll: true });
+  });
+}
+setScope("");
