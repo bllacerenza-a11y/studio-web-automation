@@ -137,32 +137,32 @@ const workItems = [
   {
     description: "Uma presença digital para transformar interesse em pedidos de orçamento, com direção de arte e uma jornada pensada para celular.",
     deliverables: ["Direção de arte e interface responsiva", "Páginas de apresentação com CTA comercial", "Captação integrada ao atendimento"],
-    scope: "Sites e experiências"
+    name: "AURA"
   },
   {
     description: "Um fluxo para receber pedidos, organizar os dados e encaminhar oportunidades às ferramentas que a equipe já usa.",
     deliverables: ["Mapeamento de gatilhos e tarefas repetitivas", "Integrações com n8n, formulários e CRM", "Registro e acompanhamento dos eventos"],
-    scope: "Automações e integrações"
+    name: "Relay"
   },
   {
     description: "Uma aplicação sob medida para reunir oportunidades, filtrar atendimentos e dar visibilidade ao trabalho da equipe.",
     deliverables: ["Painéis e fluxos internos de trabalho", "Estados, filtros e visualização de registros", "Estrutura para portais, MVPs e produtos SaaS"],
-    scope: "Aplicações web"
+    name: "Atlas"
   },
   {
     description: "Uma loja de design com catálogo por categoria, carrinho editável e checkout de teste.",
     deliverables: ["Catálogo responsivo com filtros","Carrinho com quantidades e entrega","Revisão e conclusão do pedido"],
-    scope: "Sites e experiências"
+    name: "Objeto"
   },
   {
     description: "Um bistrô com cardápio por categoria e reserva de mesa por data, turno e número de pessoas.",
     deliverables: ["Cardápio digital por categoria","Horários de acordo com a seleção","Confirmação e cancelamento da reserva"],
-    scope: "Sites e experiências"
+    name: "Brasa & Sal"
   },
   {
     description: "Uma imobiliária com filtros combináveis, ordenação por preço e ficha de detalhes.",
     deliverables: ["Busca por bairro, tipo, quartos e preço","Grade com ordenação e estado sem resultados","Ficha com foto e atributos"],
-    scope: "Sites e experiências"
+    name: "Linha Casa"
   }
 ];
 
@@ -211,7 +211,6 @@ const whatsapp = document.querySelector("[data-contact-whatsapp]");
 const email = document.querySelector("[data-contact-email]");
 const whatsappUrl = whatsapp.href;
 const emailUrl = email.href;
-let currentWork = 0;
 let chosenScope = "";
 
 function setScope(scope) {
@@ -234,8 +233,9 @@ if (typeof workDialog.showModal === "function") {
   workDetails.forEach((button, index) => button.addEventListener("click", () => {
     const link = workLinks[index];
     workDemo.href = link.href;
-    currentWork = index;
     const work = workItems[index];
+    const message = "Olá, Studio Web Automation! Vi o exemplo " + work.name + " no portfólio e gostaria de pedir um orçamento para um projeto parecido.";
+    workContact.href = whatsappUrl + "?text=" + encodeURIComponent(message);
     const image = workDialog.querySelector(".work-detail-image");
     image.src = link.querySelector("img").src;
     workDialog.querySelector("[data-work-category]").textContent = link.querySelector(".eyebrow").textContent;
@@ -249,10 +249,5 @@ if (typeof workDialog.showModal === "function") {
     workDialog.showModal();
   }));
 
-  workContact.addEventListener("click", () => {
-    workDialog.close();
-    setScope(workItems[currentWork].scope);
-    whatsapp.focus({ preventScroll: true });
-  });
 }
 setScope("");
