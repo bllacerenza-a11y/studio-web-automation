@@ -232,6 +232,7 @@ const portfolioCount = portfolioToolbar.querySelector("[data-portfolio-count]");
 const portfolioFilters = [...portfolioToolbar.querySelectorAll("[data-portfolio-filter]")];
 const portfolioCards = [...document.querySelectorAll("#portfolio-grid [data-solution]")];
 const portfolioFilterKey = "studio-portfolio-solution-filter";
+let portfolioAnimations = [];
 
 function updatePortfolio(button) {
   const filter = button.dataset.portfolioFilter;
@@ -244,6 +245,41 @@ function updatePortfolio(button) {
   portfolioCount.textContent = visible === 1 ? "1 experiência" : visible + " experiências";
 }
 
+function cancelPortfolioAnimations() {
+  portfolioAnimations.forEach(animation => animation.cancel());
+  portfolioAnimations = [];
+}
+
+function transitionPortfolio(button) {
+  const animate = !reduced.matches && typeof Element.prototype.animate === "function";
+  const before = new Map();
+  if (animate) {
+    portfolioCards.filter(card => !card.hidden).forEach(card => before.set(card, card.getBoundingClientRect()));
+  }
+
+  cancelPortfolioAnimations();
+  updatePortfolio(button);
+  if (!animate) return;
+
+  const visible = portfolioCards.filter(card => !card.hidden);
+  const after = visible.map(card => card.getBoundingClientRect());
+  const soften = distance => Math.max(-18, Math.min(18, distance));
+
+  visible.forEach((card, index) => {
+    const previous = before.get(card);
+    const current = after[index];
+    const x = previous ? soften(previous.left - current.left) : 0;
+    const y = previous ? soften(previous.top - current.top) : 8;
+    if (previous && x === 0 && y === 0) return;
+    portfolioAnimations.push(card.animate(
+      [{ transform: `translate(${x}px, ${y}px)`, opacity: previous ? 1 : .86 }, { transform: "none", opacity: 1 }],
+      { duration: 180, easing: "cubic-bezier(.2,.7,.3,1)" }
+    ));
+  });
+}
+
+reduced.addEventListener("change", cancelPortfolioAnimations);
+
 let previousPortfolioFilter;
 try {
   previousPortfolioFilter = sessionStorage.getItem(portfolioFilterKey);
@@ -254,7 +290,8 @@ updatePortfolio(portfolioFilters.find(button => button.dataset.portfolioFilter =
 portfolioToolbar.hidden = false;
 
 portfolioFilters.forEach(button => button.addEventListener("click", () => {
-  updatePortfolio(button);
+  if (button.getAttribute("aria-pressed") === "true") return;
+  transitionPortfolio(button);
   try {
     sessionStorage.setItem(portfolioFilterKey, button.dataset.portfolioFilter);
   } catch {

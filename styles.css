@@ -161,15 +161,13 @@ h1 em,h2 em,h3 em{font-family:Georgia,serif;font-weight:400}
   .header-cta{padding:0 11px;gap:7px;font-size:.72rem}
   .brand{font-size:.78rem}
   .brand img{width:30px;height:30px}
-  .hero{min-height:max(690px,calc(100svh - 67px));padding:245px var(--gutter) 72px;align-items:end}
-  .hero-content{margin:auto auto 0}
-  .hero-art{inset:0 0 auto;height:60%;transform:none}
-  .hero-art img{object-position:50% 45%}
-  .hero-shade{background:linear-gradient(0deg,#260e15 43%,#260e1500 82%),linear-gradient(90deg,#210d1370,transparent 75%)}
-  .hero-kicker{margin-bottom:15px;font-size:.64rem}
-  .hero h1{font-size:clamp(2.75rem,9.5vw,4.5rem);line-height:1.04;letter-spacing:-.06em}
-  .hero h1 span{max-width:12ch}
-  .hero-actions{display:grid;gap:14px;justify-items:start;margin-top:15px}
+  .hero{min-height:0;padding:clamp(174px,30svh,258px) var(--gutter) 68px;align-items:start}
+  .hero-art{inset:0 0 auto;height:clamp(266px,46svh,400px);transform:none}
+  .hero-art img{object-position:50% 42%}
+  .hero-shade{background:linear-gradient(0deg,#260e15 34%,#260e15da 51%,transparent 78%),linear-gradient(90deg,#210d1370,transparent 75%)}
+  .hero-kicker{margin-bottom:12px;font-size:.64rem}
+  .hero h1{font-size:clamp(2.15rem,10.1vw,4.3rem);line-height:1.06;letter-spacing:-.06em}
+  .hero-actions{display:grid;gap:12px;justify-items:start;margin-top:14px}
   .hero-actions p{font-size:.85rem}
   .hero-footer{font-size:.53rem;letter-spacing:.09em;min-height:52px}
   .section-intro{display:block}
@@ -194,7 +192,7 @@ h1 em,h2 em,h3 em{font-family:Georgia,serif;font-weight:400}
 .projects{padding-block:clamp(62px,8vw,116px)}
 .portfolio-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px 22px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:12px 0;margin-bottom:22px}
 .portfolio-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.portfolio-filters button{min-height:44px;padding:6px 13px;border:1px solid #ad8890;border-radius:100px;background:#fff8ef;color:var(--ink);font-weight:800;font-size:.77rem;line-height:1.2}
+.portfolio-filters button{min-height:44px;padding:6px 13px;border:1px solid #ad8890;border-radius:100px;background:#fff8ef;color:var(--ink);font-weight:800;font-size:.77rem;line-height:1.2;transition:background-color .16s,color .16s,border-color .16s}
 .portfolio-filters button:hover{background:#f0dbe0}
 .portfolio-filters button[aria-pressed=true]{border-color:var(--wine);background:var(--wine);color:var(--cream)}
 .portfolio-count{color:var(--muted);font-size:.77rem;font-weight:800}
